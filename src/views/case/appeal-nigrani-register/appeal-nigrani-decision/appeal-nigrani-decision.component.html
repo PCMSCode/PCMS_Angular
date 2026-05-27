@@ -1,0 +1,140 @@
+<form [formGroup]="appealDecisionForm">
+  <div class="person-header" style="margin-bottom:16px;">
+    <h3 class="section-title">Appeal Decision</h3>
+  </div>
+
+  <div class="person-card form-section-card appeal-sheet-card">
+    <div class="person-header" style="margin-bottom:16px;">
+      <h3 class="section-title">Appeal Recommendation Details</h3>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Date of Recommendation Calendar(अपील की अनुशंषा की दिनांक). <span class="required">*</span></label>
+        <app-date-picker formControlName="recommendationDate"></app-date-picker>
+        <span class="form-error" *ngIf="appealDecisionForm.get('recommendationDate')?.touched && appealDecisionForm.get('recommendationDate')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label for="dispatchRegisterNo">Dispatch Register No. (for appeal file) <span class="required">*</span></label>
+        <input type="text" id="dispatchRegisterNo" formControlName="dispatchRegisterNo" placeholder="Enter No." autocomplete="off">
+        <span class="form-error" *ngIf="appealDecisionForm.get('dispatchRegisterNo')?.touched && appealDecisionForm.get('dispatchRegisterNo')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label for="filingGrounds">Select Grounds for filing appeal(अपील दायर करने का आधार). <span class="required">*</span></label>
+        <input type="text" id="filingGrounds" formControlName="filingGrounds" placeholder="Enter No." autocomplete="off">
+        <span class="form-error" *ngIf="appealDecisionForm.get('filingGrounds')?.touched && appealDecisionForm.get('filingGrounds')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group col-span-full">
+        <label for="specificationsNotes">Specifications / Notes <span class="required">*</span></label>
+        <textarea id="specificationsNotes" formControlName="specificationsNotes" rows="3" placeholder="Enter Text."></textarea>
+        <span class="form-error" *ngIf="appealDecisionForm.get('specificationsNotes')?.touched && appealDecisionForm.get('specificationsNotes')?.errors?.['required']">This field is required</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="person-card form-section-card appeal-sheet-card mt-3">
+    <div class="person-header" style="margin-bottom:16px;">
+      <h3 class="section-title">Decision Details on Appeal</h3>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>निर्णय की तिथि(From UC_Decision on cases).<span class="required">*</span></label>
+        <app-date-picker formControlName="decisionDate"></app-date-picker>
+        <span class="form-error" *ngIf="appealDecisionForm.get('decisionDate')?.touched && appealDecisionForm.get('decisionDate')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label>प्रतिलिपि प्रार्थना पत्र दिनांक (From UC_Decision on cases/ Manual). <span class="required">*</span></label>
+        <app-date-picker formControlName="copyApplicationDate"></app-date-picker>
+        <span class="form-error" *ngIf="appealDecisionForm.get('copyApplicationDate')?.touched && appealDecisionForm.get('copyApplicationDate')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label>प्रतिलिपि प्राप्ति तिथि (From UC_Decision on cases/ Manual). <span class="required">*</span></label>
+        <app-date-picker formControlName="copyReceiptDate"></app-date-picker>
+        <span class="form-error" *ngIf="appealDecisionForm.get('copyReceiptDate')?.touched && appealDecisionForm.get('copyReceiptDate')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label>अपील अवधि समाप्ति दिनांक. <span class="required">*</span></label>
+        <app-date-picker formControlName="appealExpiryDate"></app-date-picker>
+        <span class="form-error" *ngIf="appealDecisionForm.get('appealExpiryDate')?.touched && appealDecisionForm.get('appealExpiryDate')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label>सहायक लोक अभियोजन से रिकॉर्ड प्राप्ति दिनांक. <span class="required">*</span></label>
+        <app-date-picker formControlName="recordReceiptDate"></app-date-picker>
+        <span class="form-error" *ngIf="appealDecisionForm.get('recordReceiptDate')?.touched && appealDecisionForm.get('recordReceiptDate')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label for="lawDeptDispatchSNo">यदि अपील / निगरानी करना प्रस्तावित किया है तो रिकॉर्ड विधि विभाग में प्रेषित करने का क्रमांक. <span class="required">*</span></label>
+        <input type="text" id="lawDeptDispatchSNo" formControlName="lawDeptDispatchSNo" placeholder="Enter No." autocomplete="off">
+        <span class="form-error" *ngIf="appealDecisionForm.get('lawDeptDispatchSNo')?.touched && appealDecisionForm.get('lawDeptDispatchSNo')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group">
+        <label>यदि अपील / निगरानी करना प्रस्तावित किया है तो रिकॉर्ड विधि विभाग में प्रेषित करने का दिनांक. <span class="required">*</span></label>
+        <app-date-picker formControlName="lawDeptDispatchDate"></app-date-picker>
+        <span class="form-error" *ngIf="appealDecisionForm.get('lawDeptDispatchDate')?.touched && appealDecisionForm.get('lawDeptDispatchDate')?.errors?.['required']">This field is required</span>
+      </div>
+
+      <div class="form-group col-span-full">
+        <label for="decisionRemarks">Enter Remarks <span class="required">*</span></label>
+        <textarea id="decisionRemarks" formControlName="decisionRemarks" rows="3" placeholder="Enter Text."></textarea>
+        <span class="form-error" *ngIf="appealDecisionForm.get('decisionRemarks')?.touched && appealDecisionForm.get('decisionRemarks')?.errors?.['required']">This field is required</span>
+      </div>
+
+    </div>
+  </div>
+</form>
+
+@if (appealRegisterList.length) {
+  <div class="inline-grid-wrapper mt-3">
+    <table class="inline-grid-table">
+      <thead>
+        <tr>
+          <th>Sr No.</th>
+          <th>Recommendation Date</th>
+          <th>Dispatch Reg No</th>
+          <th>Filing Grounds</th>
+          <th>Decision Date</th>
+          <th>Copy Receipt Date</th>
+          <th>Appeal Expiry Date</th>
+          <th>Law Dept Ref No</th>
+          <th>Remarks</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of appealRegisterList; track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ item?.RecommendationDate || '-' }}</td>
+            <td>{{ item?.DispatchRegNo || '-' }}</td>
+            <td class="text-left">{{ item?.AppealFilingGrounds || '-' }}</td>
+            <td>{{ item?.DecisionDate || '-' }}</td>
+            <td>{{ item?.CopyReceiptDate || '-' }}</td>
+            <td>{{ item?.AppealExpiryDate || '-' }}</td>
+            <td>{{ item?.LawDeptTransmittalRefNo || '-' }}</td>
+            <td class="text-left">{{ item?.Remarks || '-' }}</td>
+            <td>
+              <div class="inline-tbl-actions">
+                <button type="button" class="tbl-btn-edit" (click)="editAppealRegister(item)" title="Edit">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button type="button" class="tbl-btn-delete" (click)="deleteAppealRegister(item)" title="Delete">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

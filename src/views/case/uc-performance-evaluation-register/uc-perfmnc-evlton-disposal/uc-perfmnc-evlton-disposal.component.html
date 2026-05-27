@@ -1,0 +1,285 @@
+<form [formGroup]="caseSubmitForm">
+  <div class="page-heading-bar">
+    <i class="fa-solid fa-gavel" style="color:#5a8bb8;font-size:18px;"></i>
+    <h2 class="page-main-title">निर्णय का वर्गीकरण</h2>
+    <span class="page-title-sub">Decision Classification</span>
+  </div>
+
+  <div class="form-grid mt-4">
+    <div class="form-group">
+      <label>Decision Type <span class="required">*</span></label>
+      <ng-select [items]="decisionTypeDropdown" bindLabel="text" bindValue="value" formControlName="decisionType"
+        placeholder="Select Decision Type" [clearable]="true" [searchable]="false" [disabled]="isReadOnly">
+      </ng-select>
+    </div>
+
+    <div class="form-group">
+      <label>Decision Reason <span class="required">*</span></label>
+      <ng-select [items]="decisionReasonDropdown" bindLabel="text" bindValue="value" formControlName="decisionReason"
+        placeholder="Select Decision Reason" [clearable]="true" [searchable]="false" [disabled]="true">
+      </ng-select>
+    </div>
+  </div>
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-handshake-angle" style="color:#5a8bb8;font-size:15px;"></i>
+        <h3 class="section-title">प्रोबेशन Financial / Probation Details</h3>
+      </div>
+    </div>
+
+    <div class="form-grid mt-2">
+      <div class="form-group">
+        <label>Probation Granted <span class="required">*</span></label>
+        <ng-select [items]="yesNoDropdown" bindLabel="text" bindValue="value" formControlName="probationGranted"
+          placeholder="Select" [clearable]="true" [searchable]="false" [disabled]="true">
+        </ng-select>
+      </div>
+
+      <div class="form-group" *ngIf="caseSubmitForm.get('probationGranted')?.value === 'yes'">
+        <label>Period</label>
+        <input type="text" formControlName="probationPeriod" placeholder="Enter Probation Period" readonly>
+      </div>
+
+      <div class="form-group">
+        <label>Fine / Compensation Ordered</label>
+        <ng-select [items]="yesNoDropdown" bindLabel="text" bindValue="value" formControlName="fineOrdered"
+          placeholder="Select" [clearable]="true" [searchable]="false" [disabled]="true">
+        </ng-select>
+      </div>
+
+      <div class="form-group" *ngIf="caseSubmitForm.get('fineOrdered')?.value === 'yes'">
+        <label>Enter Amount</label>
+        <input type="text" formControlName="fineAmount" placeholder="Enter Amount (digits only)" readonly>
+      </div>
+
+      <div class="form-group">
+        <label>Under Section (BNSS / BNS)</label>
+        <input type="text" formControlName="underSection" placeholder="Enter Section (BNSS / BNS)" readonly>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-grid mt-4">
+    <div class="form-group full-width-grid">
+      <label>Brief Summary of Judgment / निर्णय का संक्षेप</label>
+      <textarea rows="3" formControlName="briefSummary" placeholder="Enter brief summary of judgment..." readonly></textarea>
+    </div>
+  </div>
+
+  <div class="form-grid mt-2">
+    <div class="form-group full-width-grid">
+      <label>Sections for which Convicted / दोषसिद्धि धाराएँ</label>
+      <textarea rows="2" formControlName="convictedSections" placeholder="Enter sections for which convicted..." readonly></textarea>
+    </div>
+  </div>
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-scale-balanced" style="color:#5a8bb8;font-size:15px;"></i>
+        <h3 class="section-title">Sentence Details</h3>
+        <span class="count-badge" *ngIf="sentenceList.length">{{ sentenceList.length }}</span>
+      </div>
+      <p class="section-subtitle">Sentence grid loaded from saved disposal record.</p>
+    </div>
+
+    @if (sentenceList.length) {
+    <div class="inline-grid-wrapper mt-4">
+      <table class="inline-grid-table">
+        <thead>
+          <tr>
+            <th style="width:55px;">Sr No.</th>
+            <th>Section</th>
+            <th>Sentence Type</th>
+            <th>Period</th>
+            <th>Fine</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of sentenceList; track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td class="text-left">{{ item.section || '-' }}</td>
+            <td>{{ item.sentenceType || '-' }}</td>
+            <td>{{ item.period || '-' }}</td>
+            <td>{{ item.fine || '-' }}</td>
+            <td class="text-left">{{ item.remarks || '-' }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    } @else {
+    <div class="inline-grid-wrapper mt-4">
+      <p class="section-subtitle">No sentence records found.</p>
+    </div>
+    }
+  </div>
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-file-circle-check" style="color:#5a8bb8;font-size:15px;"></i>
+        <h3 class="section-title">विशुद्ध CONSTET CASE</h3>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>विशुद्ध CONSTET CASE? <span class="required">*</span></label>
+        <ng-select [items]="yesNoDropdown" bindLabel="text" bindValue="value" formControlName="isConsteCase"
+          placeholder="Select" [clearable]="true" [searchable]="false" [disabled]="true">
+        </ng-select>
+      </div>
+
+      <div class="form-group">
+        <label>प्रस्तुत रूलिंग की संख्या</label>
+        <input type="text" formControlName="rulingCount" placeholder="Enter numeric value" readonly>
+      </div>
+
+      <div class="form-group">
+        <label>किशन भाई के निर्देश अनुसार कार्यवाही?</label>
+        <ng-select [items]="yesNoDropdown" bindLabel="text" bindValue="value" formControlName="kishanBhaiProceeding"
+          placeholder="Select" [clearable]="true" [searchable]="false" [disabled]="true">
+        </ng-select>
+      </div>
+    </div>
+  </div>
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-paper-plane" style="color:#5a8bb8;font-size:15px;"></i>
+        <h3 class="section-title">Dispatch &amp; Appeal</h3>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Dispatch Register No.</label>
+        <input type="text" formControlName="dispatchRegNo" placeholder="Enter Dispatch Register No." readonly>
+      </div>
+      <div class="form-group">
+        <label>Dispatch Date</label>
+        <app-date-picker formControlName="dispatchDate"></app-date-picker>
+      </div>
+      <div class="form-group">
+        <label>Appeal Proposed? <span class="required">*</span></label>
+        <ng-select [items]="yesNoDropdown" bindLabel="text" bindValue="value" formControlName="appealProposed"
+          placeholder="Select" [clearable]="true" [searchable]="false" [disabled]="true">
+        </ng-select>
+      </div>
+    </div>
+
+    <div class="appeal-sub-section mt-4" *ngIf="caseSubmitForm.get('appealProposed')?.value === 'yes'">
+      <div class="appeal-sub-header">
+        <i class="fa-solid fa-chevron-right" style="color:#5a8bb8;font-size:12px;"></i>
+        <span class="section-subtitle" style="font-weight:600;">Appeal Details</span>
+      </div>
+
+      <div class="form-grid mt-2">
+        <div class="form-group">
+          <label>Date of Recommendation</label>
+          <app-date-picker formControlName="dateOfRecommendation"></app-date-picker>
+        </div>
+        <div class="form-group">
+          <label>Dispatch Register No. (for appeal file)</label>
+          <input type="text" formControlName="appealDispatchRegNo" placeholder="Enter Dispatch Register No." readonly>
+        </div>
+        <div class="form-group">
+          <label>Grounds for Appeal</label>
+          <ng-select [items]="groundsForAppealDropdown" bindLabel="text" bindValue="value"
+            formControlName="groundsForAppeal" placeholder="Select Ground" [clearable]="true" [searchable]="false" [disabled]="true">
+          </ng-select>
+        </div>
+        <div class="form-group">
+          <label>Specifications / Notes</label>
+          <input type="text" formControlName="appealNotes" placeholder="Enter specifications or notes" readonly>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-link" style="color:#5a8bb8;font-size:15px;"></i>
+        <h3 class="section-title">Linked Case Info <span class="optional-tag">(if any)</span></h3>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Linked CNR</label>
+        <input type="text" formControlName="linkedCnr" placeholder="Enter Linked CNR Number" readonly>
+      </div>
+      <div class="form-group">
+        <label>Transferred / Clubbed from Case No.</label>
+        <input type="text" formControlName="transferredCaseNo" placeholder="Enter Case No." readonly>
+      </div>
+      <div class="form-group">
+        <label>Remarks</label>
+        <input type="text" formControlName="linkedCaseRemarks" placeholder="Enter Remarks" readonly>
+      </div>
+    </div>
+  </div>
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-stamp" style="color:#5a8bb8;font-size:15px;"></i>
+        <h3 class="section-title">Certified Copy</h3>
+      </div>
+    </div>
+
+    <div class="form-grid mt-2">
+      <div class="form-group">
+        <label>Application Date</label>
+        <app-date-picker formControlName="certifiedCopyAppDate"></app-date-picker>
+      </div>
+
+      <div class="form-group">
+        <label>Receiving Date</label>
+        <app-date-picker formControlName="certifiedCopyReceiveDate"></app-date-picker>
+      </div>
+    </div>
+
+    <div class="form-grid mt-2">
+      <div class="form-group full-width-grid">
+        <label for="judgementCopyDoc">
+          Upload Judgement Copy
+          <span class="section-subtitle">(Non-Mandatory)</span>
+        </label>
+        <span class="field-hint">&nbsp;</span>
+        <div class="file-upload-row">
+          <button *ngIf="judgementPreviewUrl" type="button" class="btn-preview-file" title="Preview File" (click)="viewFile()">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+        <span class="form-hint">Only saved file preview is available in read-only mode.</span>
+        <span *ngIf="judgementPreviewUrl" class="form-success">
+          <i class="fa-solid fa-check-circle"></i> {{ judgementPreviewUrl }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-comment-dots" style="color:#5a8bb8;font-size:15px;"></i>
+        <h3 class="section-title">Remarks</h3>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group full-width-grid">
+        <label for="remarks">Enter Remarks <span class="required">*</span></label>
+        <textarea rows="4" id="remarks" formControlName="remarks" placeholder="Enter Remarks" autocomplete="off" readonly>
+        </textarea>
+      </div>
+    </div>
+  </div>
+</form>

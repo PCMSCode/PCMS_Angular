@@ -1,0 +1,143 @@
+<div class="forms user-mapping-admin-page">
+  <div class="complain-form">
+    <div class="offence-section form-section-card appeal-sheet-card role-menu-tree-shell">
+      <form [formGroup]="roleMenuMappingForm">
+        <div class="role-menu-tree-card">
+          <div class="role-menu-tree-card__header">
+
+            <div class="role-menu-tree-card__header-main">
+              <p class="role-menu-tree-card__eyebrow">Menu Permission</p>
+              <h4 class="role-menu-tree-card__title">Select Menu For Permission On Role</h4>
+            </div>
+
+            <div class="role-menu-tree-card__toolbar">
+              <div class="role-menu-tree-card__role-picker">
+                <label for="role">Role <span class="required">*</span></label>
+                <div class="role-menu-tree-card__role-row">
+                  <ng-select
+                    id="role"
+                    [items]="roleDropdown"
+                    bindLabel="text"
+                    bindValue="value"
+                    placeholder="Select Role"
+                    formControlName="role"
+                    class="custom-ng-select role-menu-tree-card__role-select"
+                    appendTo="body">
+                  </ng-select>
+
+                  <div class="role-menu-tree-card__meta">
+                    Selected: <strong>{{ selectedMenuCount }}</strong>
+                  </div>
+                </div>
+                <span class="form-error" *ngIf="isFieldInvalid('role')">Please select role.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="role-menu-tree-loading" *ngIf="isLoadingMenus">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Loading menu tree...
+          </div>
+
+          <div class="role-menu-tree-list" *ngIf="!isLoadingMenus && menuTree.length">
+            <ng-container *ngTemplateOutlet="menuTreeTemplate; context: { $implicit: menuTree }"></ng-container>
+          </div>
+
+          <div class="role-menu-tree-empty" *ngIf="!isLoadingMenus && !menuTree.length">
+            <i class="fa-solid fa-folder-open"></i>
+            No menu records found.
+          </div>
+        </div>
+
+        <div class="form-actions mt-4 mapping-form-actions-row">
+          <button type="button" class="btn-clear" (click)="resetMappingForm()">
+            <i class="fa-solid fa-rotate-left"></i>
+            Clear Form
+          </button>
+          <button type="button" class="btn-submit" (click)="onSave()" [disabled]="isSubmitDisabled">
+            <i class="fa-solid fa-floppy-disk"></i>
+            {{ isSaving ? 'Saving...' : 'Save Mapping' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<ng-template #menuTreeTemplate let-nodes>
+  <div class="role-menu-tree-group">
+    <div class="role-menu-tree-node" *ngFor="let node of nodes; trackBy: trackByMenuId">
+      <div class="role-menu-tree-node__row" [class.role-menu-tree-node__row--child]="node.level > 0">
+        <div class="role-menu-tree-node__main">
+          <button
+            type="button"
+            class="role-menu-tree-node__toggle"
+            [class.role-menu-tree-node__toggle--placeholder]="!hasChildren(node)"
+            (click)="toggleExpanded(node)">
+            <i
+              *ngIf="hasChildren(node)"
+              class="fa-solid"
+              [ngClass]="node.expanded ? 'fa-chevron-down' : 'fa-chevron-right'">
+            </i>
+          </button>
+
+          <label class="role-menu-tree-node__check-wrap">
+            <input
+              type="checkbox"
+              class="role-menu-tree-node__checkbox"
+              [checked]="node.selected"
+              [indeterminate]="node.indeterminate"
+              (change)="onMenuChecked(node, $event)">
+            <span class="role-menu-tree-node__check-ui"></span>
+          </label>
+
+          <div class="role-menu-tree-node__icon">
+            <i class="{{ node.Icon || 'fa-solid fa-folder-tree' }}"></i>
+          </div>
+
+          <div class="role-menu-tree-node__content">
+            <div class="role-menu-tree-node__title-row">
+              <span
+                class="role-menu-tree-node__title"
+                [class.role-menu-tree-node__title--parent]="node.ParentId === 0"
+                [class.role-menu-tree-node__title--child]="node.ParentId !== 0">
+                {{ node.EnglishName }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-menu-tree-node__permissions" *ngIf="node.ParentId !== 0">
+          <button
+            type="button"
+            class="role-menu-permission-btn role-menu-permission-btn--add"
+            [class.role-menu-permission-btn--active]="node.permissions.add"
+            (click)="togglePermission(node, 'add')">
+            <i class="fa-solid fa-plus"></i>
+            Permission
+          </button>
+          <button
+            type="button"
+            class="role-menu-permission-btn role-menu-permission-btn--edit"
+            [class.role-menu-permission-btn--active]="node.permissions.edit"
+            (click)="togglePermission(node, 'edit')">
+            <i class="fa-solid fa-pen"></i>
+            Permission
+          </button>
+          <button
+            type="button"
+            class="role-menu-permission-btn role-menu-permission-btn--delete"
+            [class.role-menu-permission-btn--active]="node.permissions.delete"
+            (click)="togglePermission(node, 'delete')">
+            <i class="fa-solid fa-trash"></i>
+            Permission
+          </button>
+        </div>
+      </div>
+
+      <div class="role-menu-tree-node__children" *ngIf="hasChildren(node) && node.expanded">
+        <ng-container *ngTemplateOutlet="menuTreeTemplate; context: { $implicit: node.children }"></ng-container>
+      </div>
+    </div>
+  </div>
+</ng-template>

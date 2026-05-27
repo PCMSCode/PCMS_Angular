@@ -1,0 +1,159 @@
+<div class="forms">
+  <div class="complain-form">
+    <div class="filter-card mb-4">
+      <div class="filter-card-header" (click)="toggleForm()">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-chart-line filter-header-icon"></i>
+          <span class="filter-header-title">Daily Task Status</span>
+        </div>
+        <div class="witness-filter-actions">
+          <button type="button" class="filter-toggle-btn" (click)="$event.stopPropagation(); toggleForm()">
+            <i class="fa-solid" [ngClass]="isFormCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+            {{ buttonText }}
+          </button>
+        </div>
+      </div>
+
+      <div [@slideInOut]="animationState" [hidden]="isFormCollapsed">
+        <div class="filter-card-body">
+          <form [formGroup]="filterForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="division">
+                  <i class="fa-solid fa-diagram-project filter-label-icon"></i>
+                  Division
+                </label>
+                <ng-select
+                  [items]="divisionDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Division"
+                  formControlName="division"
+                  class="custom-ng-select"
+                  id="division"
+                  (change)="onDivisionChange()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="district">
+                  <i class="fa-solid fa-map-location-dot filter-label-icon"></i>
+                  District
+                </label>
+                <ng-select
+                  [items]="districtDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select District"
+                  formControlName="district"
+                  class="custom-ng-select"
+                  id="district"
+                  (change)="onDistrictChange()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="office">
+                  <i class="fa-solid fa-building filter-label-icon"></i>
+                  Office
+                </label>
+                <ng-select
+                  [items]="officeDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Office"
+                  formControlName="office"
+                  class="custom-ng-select"
+                  id="office"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <i class="fa-solid fa-calendar-days filter-label-icon"></i>
+                  Date
+                </label>
+                <app-date-picker formControlName="date"></app-date-picker>
+              </div>
+
+              <div class="filter-btn-group filter-btn-group--inline">
+                <button type="button" class="btn-search flex items-center gap-2" (click)="search()">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  Search
+                </button>
+                <button type="button" class="btn-clear flex items-center gap-2" (click)="reset()">
+                  <i class="fa-solid fa-rotate-left"></i>
+                  Reset
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="section-header section-header--highlight mb-4">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-table-list filter-header-icon"></i>
+          <h3 class="filter-header-title">Daily Status (Demo)</h3>
+        </div>
+        <div class="action-bar-actions">
+          <button
+            type="button"
+            (click)="exportExcel()"
+            class="action-icon-btn action-icon-btn--excel"
+            title="Export To Excel"
+            aria-label="Export To Excel">
+            <img src="assets/excel-file.png" alt="excel">
+          </button>
+          <button
+            type="button"
+            (click)="exportPDF()"
+            class="action-icon-btn action-icon-btn--pdf"
+            title="Export To PDF"
+            aria-label="Export To PDF">
+            <img src="assets/pdf.png" alt="pdf">
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-table-wrapper">
+        <ag-grid-angular
+          class="ag-theme-quartz"
+          style="height: 520px; width: 100%;"
+          [rowData]="rowData"
+          [columnDefs]="gridColDef"
+          [pagination]="false">
+        </ag-grid-angular>
+      </div>
+
+      <div class="action-bar action-bar--highlight action-bar--single-column">
+        <div class="pagination-section pagination-section--right">
+          <div class="total-record">
+            Total Records: <strong>{{ totalRecords }}</strong>
+          </div>
+          <div class="page-size">
+            Show:
+            <select [(ngModel)]="pageSize" (change)="onPageSizeChanged($event)" class="filter-select">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="9999999">All</option>
+            </select>
+          </div>
+
+          <div class="pagination--merged">
+            <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">&laquo;</button>
+            <span>{{ currentPage }} of {{ totalPages }}</span>
+            <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">&raquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,196 @@
+<form [formGroup]="performanceForm" class="performance-review-form">
+  <div class="page-heading-bar performance-heading-bar">
+    <i class="fa-solid fa-chart-line"></i>
+    <div>
+      <h2 class="page-main-title">UC Performance Evaluation || सहायक लोक अभियोजक के कार्य-स्तर मूल्यांकन रजिस्टर.</h2>
+      <span class="page-title-sub">Performance Submit</span>
+    </div>
+  </div>
+
+  @if (performanceEvaluationList.length) {
+  <div class="offence-section form-section-card appeal-sheet-card mt-4 performance-review-card">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-list section-icon"></i>
+        <h3 class="section-title">Saved Performance Evaluation List</h3>
+      </div>
+      <p class="section-subtitle">Saved records can be edited or deleted using <code>PerfEvalRegId</code>.</p>
+    </div>
+
+    <div class="inline-grid-wrapper mt-4">
+      <table class="inline-grid-table">
+        <thead>
+          <tr>
+            <th style="width:55px;">Sr No.</th>
+            <th>Examined Record Details</th>
+            <th>APP Level</th>
+            <th>Deputy Director Level</th>
+            <th>Remarks</th>
+            <th style="width:130px;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of performanceEvaluationList; track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td class="text-left">{{ item?.ExaminedRecordDetails || '-' }}</td>
+            <td>{{ item?.AssistantProsecutionPreparationLevel || '-' }}</td>
+            <td>{{ item?.DeputyDirectorPreparationLevel || '-' }}</td>
+            <td class="text-left">{{ item?.Remarks || '-' }}</td>
+            <td>
+              <div class="inline-tbl-actions">
+                <button type="button" class="tbl-btn-edit" (click)="editPerformanceEvaluation(item)"
+                  [disabled]="isSaving" title="Edit">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                </button>
+                <button type="button" class="tbl-btn-delete" (click)="deletePerformanceEvaluation(item)"
+                  [disabled]="isSaving" title="Delete">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+
+  <div class="offence-section form-section-card appeal-sheet-card mt-4 performance-review-card">
+    <div class="person-header">
+      <div class="flex items-center gap-2 mb-1">
+        <i class="fa-solid fa-clipboard-check section-icon"></i>
+        <h3 class="section-title">Performance Evaluation Register</h3>
+      </div>
+      <p class="section-subtitle">Review the record carefully and submit the final performance assessment.</p>
+    </div>
+
+    <div class="form-grid mt-3">
+      <div class="form-group full-width-grid">
+        <label for="inspectedRecordDetails">Enter परिक्षण किए गए रिकॉर्ड का विवरण <span class="required">*</span></label>
+        <textarea
+          id="inspectedRecordDetails"
+          rows="4"
+          formControlName="inspectedRecordDetails"
+          placeholder="Enter परिक्षण किए गए रिकॉर्ड का विवरण">
+        </textarea>
+        <span class="form-error" *ngIf="performanceForm.get('inspectedRecordDetails')?.touched && performanceForm.get('inspectedRecordDetails')?.hasError('required')">
+          This field is required
+        </span>
+      </div>
+    </div>
+
+    <div class="performance-radio-grid mt-4">
+      <div class="performance-question-card">
+        <label class="performance-question-title">समुचित, विस्तृत व ध्यानपूर्वक तैयार किया गया है ? <span class="required">*</span></label>
+        <div class="creative-radio-group">
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isRecordPreparedProperly')?.value === 'yes'">
+            <input type="radio" formControlName="isRecordPreparedProperly" value="yes">
+            <span class="creative-radio-ui creative-radio-ui--yes"><i class="fa-solid fa-thumbs-up"></i> Yes</span>
+          </label>
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isRecordPreparedProperly')?.value === 'no'">
+            <input type="radio" formControlName="isRecordPreparedProperly" value="no">
+            <span class="creative-radio-ui creative-radio-ui--no"><i class="fa-solid fa-thumbs-down"></i> No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="performance-question-card">
+        <label class="performance-question-title">तथ्य व कानून का विवेचन विस्तृत रूप से तैयार किया गया है ? <span class="required">*</span></label>
+        <div class="creative-radio-group">
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isFactsAndLawDetailed')?.value === 'yes'">
+            <input type="radio" formControlName="isFactsAndLawDetailed" value="yes">
+            <span class="creative-radio-ui creative-radio-ui--yes"><i class="fa-solid fa-scale-balanced"></i> Yes</span>
+          </label>
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isFactsAndLawDetailed')?.value === 'no'">
+            <input type="radio" formControlName="isFactsAndLawDetailed" value="no">
+            <span class="creative-radio-ui creative-radio-ui--no"><i class="fa-solid fa-ban"></i> No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="performance-question-card">
+        <label class="performance-question-title">सहायक अभियोजन का दृष्टिकोण सटीक, तार्किक व उचित है ? <span class="required">*</span></label>
+        <div class="creative-radio-group">
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isAssistantViewLogical')?.value === 'yes'">
+            <input type="radio" formControlName="isAssistantViewLogical" value="yes">
+            <span class="creative-radio-ui creative-radio-ui--yes"><i class="fa-solid fa-user-check"></i> Yes</span>
+          </label>
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isAssistantViewLogical')?.value === 'no'">
+            <input type="radio" formControlName="isAssistantViewLogical" value="no">
+            <span class="creative-radio-ui creative-radio-ui--no"><i class="fa-solid fa-user-xmark"></i> No</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="performance-question-card">
+        <label class="performance-question-title">उप निदेशक का दृष्टिकोण सटीक, तार्किक व उचित है? <span class="required">*</span></label>
+        <div class="creative-radio-group">
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isDeputyDirectorViewLogical')?.value === 'yes'">
+            <input type="radio" formControlName="isDeputyDirectorViewLogical" value="yes">
+            <span class="creative-radio-ui creative-radio-ui--yes"><i class="fa-solid fa-circle-check"></i> Yes</span>
+          </label>
+          <label class="creative-radio-option" [class.active]="performanceForm.get('isDeputyDirectorViewLogical')?.value === 'no'">
+            <input type="radio" formControlName="isDeputyDirectorViewLogical" value="no">
+            <span class="creative-radio-ui creative-radio-ui--no"><i class="fa-solid fa-circle-minus"></i> No</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-grid mt-4">
+      <div class="form-group">
+        <label>सहायक लोक अभियोजन द्वारा रिकॉर्ड तैयार करने का स्तर ? <span class="required">*</span></label>
+        <ng-select
+          [items]="recordLevelOptions"
+          bindLabel="text"
+          bindValue="value"
+          formControlName="assistantPreparationLevel"
+          placeholder="Select preparation level"
+          [clearable]="true"
+          [searchable]="false">
+        </ng-select>
+        <span class="form-error" *ngIf="performanceForm.get('assistantPreparationLevel')?.touched && performanceForm.get('assistantPreparationLevel')?.hasError('required')">
+          This field is required
+        </span>
+      </div>
+      
+      <div class="form-group">
+        <label> उप निदेशक अभियोजन द्वारा रिकॉर्ड तैयार करने का स्तर ? <span class="required">*</span></label>
+        <ng-select
+          [items]="recordLevelOptions"
+          bindLabel="text"
+          bindValue="value"
+          formControlName="deputyDirectorPreparationLevel"
+          placeholder="Select preparation level"
+          [clearable]="true"
+          [searchable]="false">
+        </ng-select>
+        <span class="form-error" *ngIf="performanceForm.get('deputyDirectorPreparationLevel')?.touched && performanceForm.get('deputyDirectorPreparationLevel')?.hasError('required')">
+          This field is required
+        </span>
+      </div>
+
+      <div class="form-group full-width-grid">
+        <label for="remarks">Enter Remark <span class="required">*</span></label>
+        <textarea
+          id="remarks"
+          rows="4"
+          formControlName="remarks"
+          placeholder="Enter final performance remark">
+        </textarea>
+        <span class="form-error" *ngIf="performanceForm.get('remarks')?.touched && performanceForm.get('remarks')?.hasError('required')">
+          This field is required
+        </span>
+      </div>
+    </div>
+
+    <div class="performance-form-actions mt-4">
+      <button type="button" class="btn-clear" (click)="onClear()">
+        <i class="fa-solid fa-rotate-left"></i> Clear Form
+      </button>
+    </div>
+  </div>
+
+</form>

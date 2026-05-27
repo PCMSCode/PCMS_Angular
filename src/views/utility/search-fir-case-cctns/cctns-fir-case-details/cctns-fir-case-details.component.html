@@ -1,0 +1,222 @@
+<div class="forms">
+  <div class="complain-form">
+    <div class="section-header section-header--highlight mb-4" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-folder-open filter-header-icon"></i>
+        <h3 class="filter-header-title">CCTNS FIR Case Details</h3>
+      </div>
+      <button type="button" class="filter-toggle-btn" (click)="back()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+      </button>
+    </div>
+
+    @if (stationOfficers.length) {
+      <div class="person-card mb-4">
+        <div class="section-header mb-3">
+          <h3 class="filter-header-title">FIR Details</h3>
+        </div>
+        <div class="grid-table-wrapper">
+          <table>
+            <thead>
+              <tr style="background: linear-gradient(to right, #4471a6, #5a8bb8, #6b9bc8);">
+                <th style="color:#000000; font-weight:700;">FIR No.</th>
+                <th style="color:#000000; font-weight:700;">FIR Date</th>
+                <th style="color:#000000; font-weight:700;">Police Station</th>
+                <th style="color:#000000; font-weight:700;">PS Code</th>
+                <th style="color:#000000; font-weight:700;">Investigating Officer</th>
+                <th style="color:#000000; font-weight:700;">Rank</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of stationOfficers; track $index) {
+                <tr>
+                  <td>{{ item.firNumber }}</td>
+                  <td>{{ item.firDate }}</td>
+                  <td>{{ item.policeStationName }}</td>
+                  <td>{{ item.policeStationCode }}</td>
+                  <td>{{ item.officerName }}</td>
+                  <td>{{ item.officerRank }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <div class="person-card mb-4">
+      <div class="section-header mb-3">
+        <h3 class="filter-header-title">Charge Sheet Details</h3>
+      </div>
+      <div class="grid-table-wrapper">
+        <table>
+          <thead>
+            <tr style="background: linear-gradient(to right, #5a8bb8, #6b9bc8, #759fce);">
+              <th style="color:#000000; font-weight:700;">Sr No.</th>
+              <th style="color:#000000; font-weight:700;">Charge Sheet No.</th>
+              <th style="color:#000000; font-weight:700;">Date</th>
+              <th style="color:#000000; font-weight:700;">Investigating Officer</th>
+              <th style="color:#000000; font-weight:700;">Rank</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of chargeSheetsBasic; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ item.chargeSheetNumber }}</td>
+                <td>{{ item.chargeSheetDate }}</td>
+                <td>{{ item.officerName }}</td>
+                <td>{{ item.officerRank }}</td>
+              </tr>
+            }
+            @if (!chargeSheetsBasic.length) {
+              <tr><td colspan="5" style="text-align:center;">No charge sheet details found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-card mb-4">
+      <div class="section-header mb-3">
+        <h3 class="filter-header-title">Sections &amp; Acts</h3>
+      </div>
+      <div class="grid-table-wrapper">
+        <table>
+          <thead>
+            <tr style="background: linear-gradient(to right, #4471a6, #5a8bb8, #6b9bc8);">
+              <th style="color:#000000; font-weight:700;">Sr No.</th>
+              <th style="color:#000000; font-weight:700;">Classification</th>
+              <th style="color:#000000; font-weight:700;">Act</th>
+              <th style="color:#000000; font-weight:700;">Section</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of offences; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ item.classificationName }}</td>
+                <td>{{ item.actsName }}</td>
+                <td>{{ item.sectionsName }}</td>
+              </tr>
+            }
+            @if (!offences.length) {
+              <tr><td colspan="4" style="text-align:center;">No offences found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-card mb-4">
+      <div class="section-header mb-3">
+        <h3 class="filter-header-title">Accused Details</h3>
+      </div>
+      <div class="grid-table-wrapper">
+        <table>
+          <thead>
+            <tr style="background: linear-gradient(to right, #5a8bb8, #6b9bc8, #759fce);">
+              <th style="color:#000000; font-weight:700;">Sr No.</th>
+              <th style="color:#000000; font-weight:700;">Full Name</th>
+              <th style="color:#000000; font-weight:700;">Address</th>
+              <th style="color:#000000; font-weight:700;">District</th>
+              <th style="color:#000000; font-weight:700;">Age</th>
+              <th style="color:#000000; font-weight:700;">Gender</th>
+              <th style="color:#000000; font-weight:700;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of accusedList; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td style="text-align:start;">{{ item.fullName }}</td>
+                <td>{{ item.permanentAddress }}</td>
+                <td>{{ item.district }}</td>
+                <td>{{ item.age }}</td>
+                <td>{{ item.gender }}</td>
+                <td>{{ item.status }}</td>
+              </tr>
+            }
+            @if (!accusedList.length) {
+              <tr><td colspan="7" style="text-align:center;">No accused details found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-card mb-4">
+      <div class="section-header mb-3">
+        <h3 class="filter-header-title">Victim / Complainant Details</h3>
+      </div>
+      <div class="grid-table-wrapper">
+        <table>
+          <thead>
+            <tr style="background: linear-gradient(to right, #4471a6, #5a8bb8, #6b9bc8);">
+              <th style="color:#000000; font-weight:700;">Sr No.</th>
+              <th style="color:#000000; font-weight:700;">Full Name</th>
+              <th style="color:#000000; font-weight:700;">Contact</th>
+              <th style="color:#000000; font-weight:700;">Address</th>
+              <th style="color:#000000; font-weight:700;">Police Station</th>
+              <th style="color:#000000; font-weight:700;">District</th>
+              <th style="color:#000000; font-weight:700;">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of victimList; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td style="text-align:start;">{{ item.fullName }}</td>
+                <td>{{ item.contactNumber }}</td>
+                <td>{{ item.permanentAddress }}</td>
+                <td>{{ item.policeStation }}</td>
+                <td>{{ item.district }}</td>
+                <td>{{ item.state }}</td>
+              </tr>
+            }
+            @if (!victimList.length) {
+              <tr><td colspan="7" style="text-align:center;">No victim/complainant details found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="person-card mb-4">
+      <div class="section-header mb-3">
+        <h3 class="filter-header-title">CCTNS File Room Documents</h3>
+      </div>
+      <div class="grid-table-wrapper">
+        <table>
+          <thead>
+            <tr style="background: linear-gradient(to right, #5a8bb8, #6b9bc8, #759fce);">
+              <th style="color:#000000; font-weight:700;">Sr No.</th>
+              <th style="color:#000000; font-weight:700;">File SrNo</th>
+              <th style="color:#000000; font-weight:700;">File Name</th>
+              <th style="color:#000000; font-weight:700;">Module</th>
+              <th style="color:#000000; font-weight:700;">Reg Date</th>
+              <th style="color:#000000; font-weight:700;">DocId</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of fileRoomDetails; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{ item?.fileSrno || '—' }}</td>
+                <td style="text-align:start;">{{ item?.fileName || '—' }}</td>
+                <td>{{ item?.moduleName || '—' }}</td>
+                <td>{{ item?.regDate || '—' }}</td>
+                <td style="text-align:start;">{{ item?.docId || '—' }}</td>
+              </tr>
+            }
+            @if (!fileRoomDetails.length) {
+              <tr><td colspan="6" style="text-align:center;">No file room documents found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+

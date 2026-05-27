@@ -1,0 +1,130 @@
+.performance-heading-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #1d3d5b 0%, #4d79a8 58%, #7aa7d3 100%);
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(59, 94, 134, 0.18);
+}
+
+.performance-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.performance-heading-bar i {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.performance-heading-bar .page-main-title,
+.performance-heading-bar .page-title-sub {
+  color: #fff;
+}
+
+.performance-review-card {
+  background: linear-gradient(180deg, #f6fafe 0%, #eef5fb 100%);
+}
+
+.section-icon {
+  color: #5a8bb8;
+  font-size: 15px;
+}
+
+.performance-radio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.performance-question-card {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #d5e3f0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+  box-shadow: 0 8px 20px rgba(74, 112, 154, 0.08);
+}
+
+.performance-question-title {
+  display: block;
+  margin-bottom: 12px;
+  color: #223b55;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.creative-radio-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.creative-radio-option {
+  flex: 1;
+  min-width: 120px;
+  cursor: pointer;
+}
+
+.creative-radio-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.creative-radio-ui {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  border: 1.5px solid #d0dceb;
+  background: #fff;
+  color: #52697f;
+  transition: all 0.2s ease;
+}
+
+.creative-radio-ui--yes i {
+  color: #1d9a6c;
+}
+
+.creative-radio-ui--no i {
+  color: #d05a65;
+}
+
+.creative-radio-option:hover .creative-radio-ui {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(65, 101, 137, 0.08);
+}
+
+.creative-radio-option.active .creative-radio-ui--yes {
+  border-color: #4cb788;
+  background: linear-gradient(135deg, #effcf6, #def7ea);
+  color: #176a4b;
+  box-shadow: 0 10px 20px rgba(76, 183, 136, 0.16);
+}
+
+.creative-radio-option.active .creative-radio-ui--no {
+  border-color: #ee8a96;
+  background: linear-gradient(135deg, #fff4f5, #ffe6e9);
+  color: #9e3342;
+  box-shadow: 0 10px 20px rgba(221, 103, 118, 0.16);
+}
+
+@media (max-width: 900px) {
+  .performance-radio-grid {
+    grid-template-columns: 1fr;
+  }
+}

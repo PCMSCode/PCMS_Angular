@@ -1,0 +1,21 @@
+<div class="e-court-case-type-popup">
+  <div class="e-court-case-type-popup__header">
+    <div>
+      <div class="e-court-case-type-popup__eyebrow">Case Details</div>
+      <div class="e-court-case-type-popup__title">Case Type</div>
+    </div>
+    <button type="button" class="e-court-case-type-popup__close" (click)="close()" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="e-court-case-type-popup__body">
+    <div class="e-court-case-type-popup__msg">
+      This Case is <strong>{{ data.type_name || '--' }}</strong> Pleace try again .
+    </div>
+    <div class="e-court-case-type-popup__meta" *ngIf="data.cnr">
+      <span>CNR</span>
+      <strong>{{ data.cnr }}</strong>
+    </div>
+  </div>
+</div>

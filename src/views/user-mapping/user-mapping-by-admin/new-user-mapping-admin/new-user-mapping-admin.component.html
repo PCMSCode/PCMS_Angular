@@ -1,0 +1,384 @@
+<div class="forms user-mapping-admin-page">
+  <div class="complain-form">
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <div class="section-header section-header--highlight mb-4 page-heading-row">
+      <div class="header-title-wrap">
+        <i class="fa-solid fa-user-gear filter-header-icon"></i>
+        <div>
+          <h3 class="filter-header-title">{{ isEditMode ? 'Update User Mapping' : 'Add User Mapping' }}</h3>
+        </div>
+      </div>
+      <button type="button" class="filter-toggle-btn back-btn" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back To List
+      </button>
+    </div>
+    <!-- END PAGE HEADER -->
+
+    <!-- ===================== USER DETAILS SECTION ===================== -->
+    <div class="offence-section form-section-card appeal-sheet-card">
+      <div class="person-header">
+        <div class="header-title-wrap mb-1">
+          <i class="fa-solid fa-id-card section-icon"></i>
+          <h3 class="section-title">User Details</h3>
+        </div>
+        <p class="section-subtitle">
+          {{ isEditMode
+            ? 'Review the selected user and update the mapped hierarchy details.'
+            : 'Enter SSO ID and fetch verified user information before saving.' }}
+        </p>
+      </div>
+
+      <div class="user-details-top-strip mt-3" *ngIf="ssoDetails?.displayName || ssoId">
+        <div class="user-details-avatar-col">
+          <div class="user-avatar-badge user-avatar-badge--lg">
+            {{ (ssoDetails?.displayName || ssoId || 'U').charAt(0) }}
+          </div>
+          <div class="user-details-name-block">
+            <h2 class="user-summary-name">{{ ssoDetails?.displayName || '-' }}</h2>
+            <p class="user-summary-role">{{ ssoDetails?.designation || '-' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid mt-3 fixed-three-column-grid">
+
+        <!-- SSO ID -->
+        <div class="form-group">
+          <label>SSO ID <span class="required">*</span></label>
+          <ng-container *ngIf="!isEditMode; else readonlySso">
+            <div class="sso-lookup-row">
+              <input
+                type="text"
+                [value]="ssoId"
+                (input)="onSsoIdChange($any($event.target).value)"
+                placeholder="Enter SSO ID"
+                autocomplete="off"
+                class="filter-select lookup-input">
+              <button
+                type="button"
+                class="btn-submit lookup-btn"
+                (click)="lookupUserBySsoId()"
+                [disabled]="isFetchingUser">
+                {{ isFetchingUser ? 'Loading...' : 'Get Details' }}
+              </button>
+            </div>
+            <span class="form-error" *ngIf="userLookupMessage">{{ userLookupMessage }}</span>
+          </ng-container>
+          <ng-template #readonlySso>
+            <input type="text" [value]="ssoId || '-'" readonly class="filter-select readonly-input">
+          </ng-template>
+        </div>
+
+        <ng-container *ngIf="ssoDetails">
+
+          <div class="form-group">
+            <label>Department</label>
+            <input type="text" [value]="ssoDetails?.department || '-'" readonly class="filter-select readonly-input">
+          </div>
+
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="text" [value]="ssoDetails?.dateOfBirth || '-'" readonly class="filter-select readonly-input">
+          </div>
+
+          <div class="form-group">
+            <label>Official Email</label>
+            <input type="text" [value]="ssoDetails?.mailOfficial || '-'" readonly class="filter-select readonly-input">
+          </div>
+
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="text" [value]="ssoDetails?.mobile || '-'" readonly class="filter-select readonly-input">
+          </div>
+
+          <div class="form-group">
+            <label>UUVID No</label>
+            <input type="text" [value]="ssoDetails?.aadhaarId || '-'" readonly class="filter-select readonly-input">
+          </div>
+
+        </ng-container>
+
+      </div>
+    </div>
+    <!-- END USER DETAILS SECTION -->
+
+    <!-- ===================== MAPPING TABLE — only when data exists ===================== -->
+    <div class="offence-section form-section-card appeal-sheet-card mt-4"
+         *ngIf="ssoDetails">
+      <div class="person-header">
+        <div class="header-title-wrap mb-1">
+          <i class="fa-solid fa-table-list section-icon"></i>
+          <h3 class="section-title">Existing Mapping Records</h3>
+        </div>
+        <p class="section-subtitle">Read-only view of current role mappings for this user.</p>
+      </div>
+
+      <div class="grid-table-wrapper mt-3" *ngIf="mappingTableData.length > 0; else noMappingRecords">
+        <table class="mapping-readonly-table">
+          <thead>
+            <tr>
+              <th>Sr No</th>
+              <th>Designation Name</th>
+              <th>Role Name</th>
+              <th>User Name</th>
+              <th>SSO ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of mappingTableData; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ row.designationName }}</td>
+              <td>{{ row.roleName }}</td>
+              <td>{{ row.userName }}</td>
+              <td>{{ row.ssoId }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #noMappingRecords>
+        <div class="no-records-message mt-3" style="color:#6b7280; font-size:13px;">
+          No existing mapping records found.
+        </div>
+      </ng-template>
+
+      <!-- Additional Charge Button -->
+      <div class="additional-charge-action mt-3">
+        <button type="button" class="btn-submit additional-charge-btn" (click)="onAdditionalCharge()">
+          <i class="fa-solid fa-file-circle-plus"></i>
+          Additional Charge
+        </button>
+      </div>
+    </div>
+    <!-- END MAPPING TABLE -->
+
+    <!-- ===================== MAPPING DETAILS SECTION ===================== -->
+    <div class="offence-section form-section-card appeal-sheet-card mt-4 mapping-details-anchor"
+         *ngIf="ssoDetails || isEditMode">
+      <div class="person-header">
+        <div class="header-title-wrap mb-1">
+          <i class="fa-solid fa-user-check section-icon"></i>
+          <h3 class="section-title">Mapping Details</h3>
+        </div>
+        <p class="section-subtitle">Select the hierarchy details below and save the admin mapping.</p>
+      </div>
+
+      <form [formGroup]="roleMappingForm">
+        <div class="form-grid mt-3 fixed-three-column-grid">
+
+          <!-- ============ ADDITIONAL CHARGE FIELDS — shown first when section is active ============ -->
+          <ng-container *ngIf="showAdditionalChargeSection">
+
+            <!-- Is Additional Charge — only "Yes" option shown, "No" hidden -->
+            <div class="form-group is-additional-group">
+              <label class="form-label-block">Is Additional Charge</label>
+              <div class="radio-inline-group">
+                <label class="radio-option-label">
+                  <input type="radio" formControlName="isAdditional" value="yes" class="radio-input">
+                  <span>Yes</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Order Number -->
+            <div class="form-group" *ngIf="isAdditionalCharge">
+              <label for="orderNumber">Order Number <span class="required">*</span></label>
+              <input
+                type="text"
+                id="orderNumber"
+                formControlName="orderNumber"
+                placeholder="Enter Order Number"
+                class="filter-select">
+              <span class="form-error" *ngIf="isFieldInvalid('orderNumber')">Please enter order number.</span>
+            </div>
+
+            <!-- Order From Date -->
+            <div class="form-group" *ngIf="isAdditionalCharge">
+              <label for="orderFromDate">Order From Date <span class="required">*</span></label>
+              <input
+                type="date"
+                id="orderFromDate"
+                formControlName="orderFromDate"
+                class="filter-select date-input">
+              <span class="form-error" *ngIf="isFieldInvalid('orderFromDate')">Please select order from date.</span>
+            </div>
+
+            <!-- Order To Date -->
+            <div class="form-group" *ngIf="isAdditionalCharge">
+              <label for="orderToDate">Order To Date <span class="required">*</span></label>
+              <input
+                type="date"
+                id="orderToDate"
+                formControlName="orderToDate"
+                class="filter-select date-input">
+              <span class="form-error" *ngIf="isFieldInvalid('orderToDate')">Please select order to date.</span>
+            </div>
+
+            <!-- Upload Order PDF -->
+            <div class="form-group" *ngIf="isAdditionalCharge">
+              <label for="orderPdfFileInput">
+                Upload Order PDF Scan Copy <span class="required">*</span>
+                <span class="section-subtitle">(Mandatory)</span>
+              </label>
+              <div class="file-upload-row">
+                <input
+                  type="file"
+                  id="orderPdfFileInput"
+                  accept="application/pdf"
+                  (change)="onFileChange($event, fileType.orderPdfFile)">
+                <button
+                  *ngIf="files[fileType.orderPdfFile]?.file && !files[fileType.orderPdfFile]?.error"
+                  type="button"
+                  class="btn-preview-file"
+                  title="Preview File"
+                  (click)="viewFile(fileType.orderPdfFile)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                <button
+                  *ngIf="files[fileType.orderPdfFile]?.file"
+                  type="button"
+                  class="btn-remove-file"
+                  title="Remove File"
+                  (click)="confirmDeleteFile(fileType.orderPdfFile)">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <span class="form-hint">Only PDF, max 5MB</span>
+              <span *ngIf="files[fileType.orderPdfFile]?.error" class="form-error">
+                {{ files[fileType.orderPdfFile]?.error }}
+              </span>
+              <span
+                *ngIf="files[fileType.orderPdfFile]?.file && !files[fileType.orderPdfFile]?.error"
+                class="form-success">
+                <i class="fa-solid fa-check-circle"></i>
+                {{ files[fileType.orderPdfFile]!.file.name }}
+              </span>
+            </div>
+
+          </ng-container>
+          <!-- END ADDITIONAL CHARGE FIELDS -->
+
+          <!-- Role -->
+          <div class="form-group">
+            <label for="role">Role <span class="required">*</span></label>
+            <ng-select
+              id="role"
+              [items]="roleDropdown"
+              bindLabel="text"
+              bindValue="value"
+              (change)="onRoleChange()"
+              placeholder="Select Role"
+              formControlName="role"
+              class="custom-ng-select"
+              appendTo="body">
+            </ng-select>
+            <span class="form-error" *ngIf="isFieldInvalid('role')">Please select role.</span>
+          </div>
+
+          <!-- Designation -->
+          <div class="form-group" *ngIf="showDesignationField">
+            <label for="designation">Designation <span class="required">*</span></label>
+            <ng-select
+              id="designation"
+              [items]="designationDropdown"
+              bindLabel="text"
+              bindValue="value"
+              placeholder="Select Designation"
+              formControlName="designation"
+              class="custom-ng-select"
+              appendTo="body">
+            </ng-select>
+            <span class="form-error" *ngIf="isFieldInvalid('designation')">Please select designation.</span>
+          </div>
+
+          <!-- Division -->
+          <div class="form-group" *ngIf="showDivisionField">
+            <label for="division">Division <span class="required">*</span></label>
+            <ng-select
+              id="division"
+              [items]="divisionDropdown"
+              bindLabel="text"
+              bindValue="value"
+              placeholder="Select Division"
+              formControlName="division"
+              class="custom-ng-select"
+              appendTo="body"
+              (change)="onDivisionChange()">
+            </ng-select>
+            <span class="form-error" *ngIf="isFieldInvalid('division')">Please select division.</span>
+          </div>
+
+          <!-- District -->
+          <div class="form-group" *ngIf="showDistrictField">
+            <label for="district">District <span class="required">*</span></label>
+            <ng-select
+              id="district"
+              [items]="districtDropdown"
+              bindLabel="text"
+              bindValue="value"
+              placeholder="Select District"
+              formControlName="district"
+              class="custom-ng-select"
+              appendTo="body"
+              (change)="onDistrictChange()">
+            </ng-select>
+            <span class="form-error" *ngIf="isFieldInvalid('district')">Please select district.</span>
+          </div>
+
+          <!-- Prosecution Office -->
+          <div class="form-group" *ngIf="showOfficeField">
+            <label for="office">Prosecution Office <span class="required">*</span></label>
+            <ng-select
+              id="office"
+              [items]="officeDropdown"
+              bindLabel="text"
+              bindValue="value"
+              placeholder="Select Office"
+              [virtualScroll]="true"
+              formControlName="office"
+              class="custom-ng-select"
+              appendTo="body"
+              (change)="onOfficeChange()">
+            </ng-select>
+            <span class="form-error" *ngIf="isFieldInvalid('office')">Please select prosecution office.</span>
+          </div>
+
+          <!-- Judicial Court -->
+          <div class="form-group" *ngIf="showCourtField">
+            <label for="court">Judicial Court <span class="required">*</span></label>
+            <ng-select
+              id="court"
+              [items]="courtDropdown"
+              bindLabel="text"
+              bindValue="value"
+              placeholder="Select Court"
+              [virtualScroll]="true"
+              formControlName="court"
+              class="custom-ng-select"
+              appendTo="body">
+            </ng-select>
+            <span class="form-error" *ngIf="isFieldInvalid('court')">Please select judicial court.</span>
+          </div>
+
+        </div>
+
+        <!-- FORM ACTIONS -->
+        <div class="form-actions mt-4 mapping-form-actions-row">
+          <button type="button" class="btn-clear" (click)="resetMappingForm()">
+            <i class="fa-solid fa-rotate-left"></i>
+            {{ isEditMode ? 'Reset Changes' : 'Clear Form' }}
+          </button>
+          <button type="button" class="btn-submit" (click)="onSave()" [disabled]="isSubmitDisabled">
+            <i class="fa-solid" [ngClass]="isEditMode ? 'fa-floppy-disk' : 'fa-plus'"></i>
+            {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Mapping' : 'Save Mapping') }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+    <!-- END MAPPING DETAILS SECTION -->
+
+  </div>
+</div>

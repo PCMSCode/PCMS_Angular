@@ -1,0 +1,330 @@
+<!-- ===================== FIR DETAILS SECTION ===================== -->
+<div class="offence-section form-section-card appeal-sheet-card mb-4">
+
+  <div class="person-header">
+    <h3 class="section-title">FIR Details <span class="section-subtitle">(auto-filled when available)</span></h3>
+  </div>
+
+  <form [formGroup]="firDetailsForm">
+
+    <!-- Row 1: FIR No, FIR Date, Station Name, Thana Code -->
+    <div class="form-grid-4">
+
+      <div class="form-group">
+        <label for="firNo">
+          FIR संख्या 
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="firNo"
+          formControlName="firNo"
+          placeholder="Enter FIR संख्या "
+          autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label>
+          FIR की तिथि 
+          <span class="required">*</span>
+        </label>
+        <app-date-picker formControlName="firDate"></app-date-picker>
+      </div>
+
+      <div class="form-group">
+        <label for="stationName">
+          थाना का नाम 
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="stationName"
+          formControlName="stationName"
+          placeholder="Enter थाना का नाम "
+          autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="thanaCode">
+          थाना कोड 
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="thanaCode"
+          formControlName="thanaCode"
+          placeholder="Enter थाना कोड "
+          autocomplete="off">
+      </div>
+
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- Row 2: Adhikari Fields + Add Button (hidden in readonly mode) -->
+    <div class="classification-row" *ngIf="!isReadonly">
+
+      <div class="form-group">
+        <label for="adhiName">
+          अनुसन्धान अधिकारी का नाम
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="adhiName"
+          formControlName="adhiName"
+          placeholder="Enter अनुसन्धान अधिकारी का नाम"
+          autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="adhiDesignation">
+          अनुसन्धान अधिकारी का पद
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="adhiDesignation"
+          formControlName="adhiDesignation"
+          placeholder="Enter अनुसन्धान अधिकारी का पद"
+          autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="adhiThana">
+          अनुसन्धान अधिकारी का थाना
+          <span class="required">*</span>
+        </label>
+        <input type="text" id="adhiThana"
+          formControlName="adhiThana"
+          placeholder="Enter अनुसन्धान अधिकारी का थाना"
+          autocomplete="off">
+      </div>
+
+      <!-- Add button -->
+      <div class="addbtn">
+        <button type="button" class="btn-add-inline"
+          [disabled]="isReadonly"
+          [style.opacity]="isReadonly ? '0.45' : '1'"
+          [style.cursor]="isReadonly ? 'not-allowed' : 'pointer'"
+          (click)="addAdhikari()">
+          <i *ngIf="!adhikariEditId" class="fa-solid fa-plus"></i>
+          <i *ngIf="adhikariEditId"  class="fa-solid fa-check"></i>
+          {{ adhikariEditId ? 'Save' : 'Add' }}
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Adhikari Table -->
+    @if (adhikaris.length) {
+      <div class="inline-grid-wrapper mt-3">
+        <table class="inline-grid-table">
+          <thead>
+            <tr>
+              <th>Sr No.</th>
+              <th>Name</th>
+              <th>Designation</th>
+              <th>Thana</th>
+              <th *ngIf="!isReadonly">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of adhikaris; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td class="text-left">{{ item?.InvestName }}</td>
+                <td>{{ item?.RankName }}</td>
+                <td>{{ item?.PostingPlace }}</td>
+                <td *ngIf="!isReadonly">
+                  <div class="inline-tbl-actions">
+                    <button type="button" class="tbl-btn-edit"
+                      (click)="editAdhikari(item)" title="Edit">
+                      <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </button>
+                    <button type="button" class="tbl-btn-delete"
+                      (click)="removeAdhikari(item?.InvestId)" title="Delete">
+                      <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </form>
+</div>
+
+
+<!-- ===================== CHARGE SHEET DETAILS ===================== -->
+<div class="person-section">
+  <div class="person-card form-section-card appeal-sheet-card">
+    <div class="person-header">
+      <h3 class="section-title">Charge Sheet Details</h3>
+    </div>
+
+    <form [formGroup]="chargeSheetForm">
+
+      <!-- Row 1: CS No, CS Date, Filing Date, Investigating Officer, Case Title -->
+      <div class="form-grid mb-4">
+
+        <div class="form-group">
+          <label for="chargeSheetNo">
+            Charge-Sheet No.
+            <span class="required">*</span>
+          </label>
+          <input type="text" id="chargeSheetNo"
+            formControlName="chargeSheetNo"
+            placeholder="Enter Charge-Sheet No."
+            autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label>
+            Charge-Sheet Date
+            <span class="required">*</span>
+          </label>
+          <app-date-picker formControlName="chartSheetDate"></app-date-picker>
+        </div>
+
+        <div class="form-group">
+          <label>
+            Date of Filing Before Court
+            <span class="required">*</span>
+          </label>
+          <app-date-picker formControlName="dateFilingBeforeCourt"></app-date-picker>
+        </div>
+
+        <div class="form-group">
+          <label for="investigatingOfficer">
+            Investigating Officer (Name &amp; Rank)
+            <span class="required">*</span>
+          </label>
+          <input type="text" id="investigatingOfficer"
+            formControlName="investigatingOfficer"
+            placeholder="Enter Investigating Officer (Name & Rank)"
+            autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="caseTitle">
+            Case Title
+            <span class="required">*</span>
+          </label>
+          <input type="text" id="caseTitle"
+            formControlName="caseTitle"
+            placeholder="Enter Case Title"
+            autocomplete="off">
+        </div>
+
+      </div>
+
+      <!-- Classification + Acts + Sections + Add (hidden in readonly mode) -->
+      <div class="classification-row" *ngIf="!isReadonly">
+
+        <div class="form-group">
+          <label for="classification">
+            अपराध का वर्गीकरण (Classification)
+            <span class="required">*</span>
+          </label>
+          <ng-select
+            [items]="classificationDropdown"
+            bindLabel="text"
+            bindValue="value"
+            [compareWith]="compareWithFunc"
+            (change)="getActsDropdown()"
+            placeholder="Select Classification"
+            formControlName="classification"
+            class="custom-ng-select"
+            id="classification"
+            appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label for="acts">
+            अधिनियम (Acts)
+            <span class="required">*</span>
+          </label>
+          <ng-select
+            [items]="actsDropdown"
+            bindLabel="text"
+            bindValue="value"
+            [compareWith]="compareWithFunc"
+            (change)="getCrimeSubActDropdown()"
+            placeholder="Select Act"
+            formControlName="acts"
+            class="custom-ng-select"
+            id="acts"
+            appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label for="sections">
+            धाराएँ (Sections)
+            <span class="required">*</span>
+          </label>
+          <ng-select
+            [items]="sectionsDropdown"
+            bindLabel="text"
+            bindValue="value"
+            [compareWith]="compareWithFunc"
+            placeholder="Select Section"
+            formControlName="sections"
+            class="custom-ng-select"
+            id="sections"
+            appendTo="body">
+          </ng-select>
+        </div>
+
+        <!-- Add button -->
+        <div class="addbtn">
+          <button type="button" class="btn-add-inline"
+            [disabled]="isReadonly"
+            [style.opacity]="isReadonly ? '0.45' : '1'"
+            [style.cursor]="isReadonly ? 'not-allowed' : 'pointer'"
+            (click)="addChargeSheetCrime()">
+            <i *ngIf="!editOffenceId" class="fa-solid fa-plus"></i>
+            <i *ngIf="editOffenceId"  class="fa-solid fa-check"></i>
+            {{ editOffenceId ? 'Save' : 'Add' }}
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Crime List Table -->
+      @if (chargeSheetCrimeList.length) {
+        <div class="inline-grid-wrapper mt-3">
+          <table class="inline-grid-table">
+            <thead>
+              <tr>
+                <th>Sr No.</th>
+                <th>Classification</th>
+                <th>Act</th>
+                <th>Section</th>
+                <th *ngIf="!isReadonly">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of chargeSheetCrimeList; track $index) {
+                <tr>
+                  <td>{{ $index + 1 }}</td>
+                  <td class="text-left">{{ item?.ClassificationName }}</td>
+                  <td>{{ item?.ActsName }}</td>
+                  <td>{{ item?.SectionsName }}</td>
+                  <td *ngIf="!isReadonly">
+                    <div class="inline-tbl-actions">
+                      <button type="button" class="tbl-btn-edit"
+                        (click)="editChargeSheetOffence(item)" title="Edit">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                      </button>
+                      <button type="button" class="tbl-btn-delete"
+                        (click)="deleteChargeSheetOffence(item)" title="Delete">
+                        <i class="fa-solid fa-trash"></i> Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    </form>
+  </div>
+</div>

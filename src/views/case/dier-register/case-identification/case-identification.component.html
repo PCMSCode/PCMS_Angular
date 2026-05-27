@@ -1,0 +1,130 @@
+<form [formGroup]="caseIdentificationForm">
+
+    <!-- ===== REGISTER TYPE ===== -->
+    <div class="ci-field-block">
+        <p class="ci-field-label">Register Type <span class="required">*</span></p>
+        <div class="radio-group radio-group-bordered">
+            <label class="radio-option">
+                <input type="radio" formControlName="regType" value="1" (change)="onRegTypeChange()" />
+                <span>Diar Register</span>
+            </label>
+            <label class="radio-option">
+                <input type="radio" formControlName="regType" value="2" (change)="onRegTypeChange()" />
+                <span>Final Register (FR)</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- ===== SEARCH CASE VIA ===== -->
+    <div class="ci-field-block" style="margin-top:20px;">
+        <p class="ci-field-label">Search Case Via <span class="required">*</span></p>
+        <div class="radio-group radio-group-bordered">
+            <label class="radio-option">
+                <input type="radio" formControlName="searchCaseVia" value="1" />
+                <span>FIR Details</span>
+            </label>
+            <label class="radio-option">
+                <input type="radio" formControlName="searchCaseVia" value="2" />
+                <span>CIS / CNR Details</span>
+            </label>
+            <label class="radio-option">
+                <input type="radio" formControlName="searchCaseVia" value="3" />
+                <span>Departmental FIR</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- ===== FIR DETAILS ===== -->
+    @if (caseIdentificationForm.value.searchCaseVia == '1' || caseIdentificationForm.value.searchCaseVia == '3') {
+    <div class="ci-fields-card appeal-sheet-card">
+        <div class="ci-departmental-row">
+
+            <!-- Thana / Department -->
+            <div class="form-group">
+                @if (isDepartmentalFirSearch) {
+                <label>Department <span class="required">*</span></label>
+                <ng-select [items]="departmentDropdown" bindLabel="text" bindValue="value"
+                    placeholder="Select Department" formControlName="department" class="custom-ng-select" appendTo="body">
+                </ng-select>
+                <span class="form-error"
+                    *ngIf="caseIdentificationForm.get('department')?.touched && caseIdentificationForm.get('department')?.errors?.['required']">
+                    Department is required
+                </span>
+                } @else {
+                <label>Thana <span class="required">*</span></label>
+                <ng-select [items]="thanaDropdown" bindLabel="text" bindValue="value" [virtualScroll]="true"
+                    placeholder="Select Thana" formControlName="thana" class="custom-ng-select" appendTo="body">
+                </ng-select>
+                <span class="form-error"
+                    *ngIf="caseIdentificationForm.get('thana')?.touched && caseIdentificationForm.get('thana')?.errors?.['required']">
+                    Thana is required
+                </span>
+                }
+            </div>
+
+            <!-- FIR No -->
+            <div class="form-group">
+                <label for="firNo">FIR No. <span class="required">*</span></label>
+                <input type="text" id="firNo" formControlName="firNo"
+                    placeholder="Enter FIR No. (max 15)"
+                    autocomplete="off" maxlength="15"
+                    (keypress)="onFirNoKeyPress($event)">
+                <span class="form-error"
+                    *ngIf="caseIdentificationForm.get('firNo')?.touched && caseIdentificationForm.get('firNo')?.errors?.['required']">
+                    FIR No. is required
+                </span>
+                <span class="form-error"
+                    *ngIf="caseIdentificationForm.get('firNo')?.touched && caseIdentificationForm.get('firNo')?.errors?.['pattern']">
+                    FIR No. must contain only letters and numbers
+                </span>
+            </div>
+
+            <!-- Year of FIR -->
+            <div class="form-group">
+                <label>Year of FIR <span class="required">*</span></label>
+                <ng-select [items]="firYearDropdown" bindLabel="text" bindValue="value"
+                    placeholder="Select Year of FIR"
+                    formControlName="firYear" class="custom-ng-select" appendTo="body">
+                </ng-select>
+                <span class="form-error"
+                    *ngIf="caseIdentificationForm.get('firYear')?.touched && caseIdentificationForm.get('firYear')?.errors?.['required']">
+                    Year of FIR is required
+                </span>
+            </div>
+
+            <!-- CCTNS Button — hidden for Final Register (FR) -->
+            <div *ngIf="isFirDetailsFilled() && !isFR && !isDepartmentalFirSearch"
+                style="grid-column: 1 / -1; display:flex; justify-content:flex-end; margin-top:4px;">
+                <button type="button" class="btn-search"
+                    [disabled]="cctnsSuccess"
+                    [style.opacity]="cctnsSuccess ? '0.5' : '1'"
+                    [style.cursor]="cctnsSuccess ? 'not-allowed' : 'pointer'"
+                    (click)="onCctnsSearch()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    {{ cctnsSuccess ? 'CCTNS (Fetched ✓)' : 'CCTNS' }}
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    } @else {
+    <div class="ci-fields-card appeal-sheet-card">
+        <div class="cnr-search-row">
+            <div class="form-group cnr-input">
+                <label for="cisCnr">CIS / CNR No. <span class="required">*</span></label>
+                <input type="text" id="cisCnr" formControlName="cisCnr"
+                    placeholder="Enter CIS or CNR No." autocomplete="off">
+            </div>
+            <div class="cnr-btn">
+                <button type="button" class="btn-search flex items-center gap-2" (click)="searnCnrCis()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+
+</form>

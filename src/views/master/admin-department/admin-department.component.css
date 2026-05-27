@@ -1,0 +1,3 @@
+.action-bar--single-column {
+  grid-template-columns: 1fr;
+}

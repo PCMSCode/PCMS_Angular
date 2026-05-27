@@ -1,0 +1,39 @@
+<div
+  *ngIf="show"
+  class="notification"
+  [class.notification--compact]="!big"
+  [ngStyle]="{
+    'background': getBackgroundColor().bg,
+    'color': getBackgroundColor().text,
+    'border-color': getBackgroundColor().border,
+    'box-shadow': getBackgroundColor().glow
+  }">
+  <div class="notification__blur-orb notification__blur-orb--one"></div>
+  <div class="notification__blur-orb notification__blur-orb--two"></div>
+  <div class="notification__sheen"></div>
+  <div class="notification__accent"></div>
+
+  <div
+    class="notification__icon"
+    [ngStyle]="{
+      'background': getBackgroundColor().iconBg,
+      'color': getBackgroundColor().text
+    }">
+    <i [class]="getBackgroundColor().icon"></i>
+  </div>
+
+  <div class="notification__content">
+    <div class="notification__eyebrow">{{ getBackgroundColor().title }}</div>
+    <p class="notification__message">{{ msg }}</p>
+    <div class="notification__progress"></div>
+  </div>
+
+  <button
+    type="button"
+    class="notification__close"
+    [ngStyle]="{ 'color': getBackgroundColor().text }"
+    (click)="show = false"
+    aria-label="Close notification">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+</div>

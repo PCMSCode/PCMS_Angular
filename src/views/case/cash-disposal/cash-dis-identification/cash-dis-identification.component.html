@@ -1,0 +1,123 @@
+<!-- cash-dis-identification.component.html -->
+<form [formGroup]="caseIdentificationForm">
+  <!-- ===== REGISTER TYPE ===== -->
+  <div class="ci-field-block">
+    <p class="ci-field-label">
+      Register Type <span class="required">*</span>
+    </p>
+    <div class="radio-group radio-group-bordered">
+      <label class="radio-option">
+        <input type="radio" formControlName="regType" value="1" />
+        <span>Diar Register</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" formControlName="regType" value="2" />
+        <span>Final Dispose</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- ===== SEARCH CASE VIA ===== -->
+  <div class="ci-field-block" style="margin-top:20px;">
+    <p class="ci-field-label">
+      Search Case Via <span class="required">*</span>
+    </p>
+    <div class="radio-group radio-group-bordered">
+      <label class="radio-option">
+        <input type="radio" formControlName="searchCaseVia" value="1" />
+        <span>FIR Details</span>
+      </label>
+      <label class="radio-option">
+        <input type="radio" formControlName="searchCaseVia" value="2" />
+        <span>CIS / CNR Details</span>
+      </label>
+         <label class="radio-option">
+        <input type="radio" formControlName="searchCaseVia" value="3" />
+        <span>Departmenpal FIR</span>
+      </label>
+      @if (regTypeValue == 'dispose') {
+        <label class="radio-option">
+          <input type="radio" formControlName="searchCaseVia" value="3" />
+          <span>Dier Register No.</span>
+        </label>
+      }
+    </div>
+  </div>
+
+  <!-- ===== FIR DETAILS ===== -->
+  @if (searchCaseViaValue == '1') {
+    <div class="ci-fields-card appeal-sheet-card">
+      <div class="form-grid">
+
+        <!-- Thana -->
+        <div class="form-group">
+          <label>Thana <span class="required">*</span></label>
+          <ng-select
+            [items]="thanaDropdown"
+            bindLabel="text"
+            bindValue="value"
+            [virtualScroll]="true"
+            placeholder="Select Thana"
+            formControlName="thana"
+            class="custom-ng-select"
+            appendTo="body">
+          </ng-select>
+        </div>
+
+        <!-- FIR No -->
+        <div class="form-group">
+          <label for="firNo">FIR No. <span class="required">*</span></label>
+          <input type="text"
+                 id="firNo"
+                 formControlName="firNo"
+                 placeholder="Enter FIR No."
+                 autocomplete="off">
+          <span
+            *ngIf="caseIdentificationForm.get('firNo')?.hasError('required')
+                && caseIdentificationForm.get('firNo')?.touched"
+            class="form-error">
+            FIR No. is required
+          </span>
+        </div>
+
+        <!-- Year of FIR -->
+        <div class="form-group">
+          <label>Year of FIR <span class="required">*</span></label>
+          <ng-select
+            [items]="firYearDropdown"
+            bindLabel="text"
+            bindValue="value"
+            placeholder="Select Year of FIR"
+            formControlName="firYear"
+            class="custom-ng-select"
+            appendTo="body">
+          </ng-select>
+        </div>
+
+      </div>
+    </div>
+  } @else {
+    <!-- CIS / CNR Details -->
+    <div class="ci-fields-card appeal-sheet-card">
+      <div class="cnr-search-row">
+
+        <div class="form-group cnr-input">
+          <label for="cisCnr">CIS / CNR No. <span class="required">*</span></label>
+          <input type="text"
+                 id="cisCnr"
+                 formControlName="cisCnr"
+                 placeholder="Enter CIS or CNR No."
+                 autocomplete="off">
+        </div>
+
+        <div class="cnr-btn">
+          <button type="button" class="btn-search" (click)="searnCnrCis()">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </div>
+
+      </div>
+    </div>
+  }
+
+</form>

@@ -1,0 +1,525 @@
+<!-- ===================== ACCUSED SECTION ===================== -->
+<div class="person-section">
+  <form [formGroup]="accusedForm">
+
+    <!-- Section Header + Radio Buttons -->
+    <div class="person-header" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <h3 class="section-title">अभियुक्त विवरण (Accused)</h3>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" formControlName="accusedType" [value]="1" (change)="onAccusedTypeChange()" />
+          <span>Accused</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" formControlName="accusedType" [value]="2" (change)="onAccusedTypeChange()" />
+          <span>Accused Govt. Accused</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" formControlName="accusedType" [value]="3" (change)="onAccusedTypeChange()" />
+          <span>Accused an MP/MLA</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- CCTNS Accused Preview Grid (only when not readonly) -->
+    @if (cctnsAccusedList.length && !isFR && !isReadonly) {
+      <div style="margin-bottom:16px;">
+        <p class="ci-field-label" style="margin-bottom:8px;">
+          <i class="fa-solid fa-circle-info" style="color:#5a8bb8; margin-right:6px;"></i>
+          CCTNS Accused Details
+          <span class="section-subtitle" style="margin-left:6px; font-weight:400;">(Click Edit to pre-fill form)</span>
+        </p>
+        <div class="inline-grid-wrapper">
+          <table class="inline-grid-table">
+            <thead>
+              <tr>
+                <th>Sr No.</th>
+                <th>Full Name</th>
+                <th>Address</th>
+                <th>District</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Status</th>
+                <th>Govt. Emp.</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of cctnsAccusedList; track $index) {
+                <tr>
+                  <td>{{ $index + 1 }}</td>
+                  <td class="text-left">{{ item.fullName }}</td>
+                  <td>{{ item.permanentAddress }}</td>
+                  <td>{{ item.district }}</td>
+                  <td>{{ item.age }}</td>
+                  <td>{{ item.gender }}</td>
+                  <td>{{ item.status }}</td>
+                  <td>
+                    <span [style.color]="item.isGovtEmployee === 'True' ? '#16a34a' : '#6b7280'">
+                      {{ item.isGovtEmployee === 'True' ? 'Yes' : 'No' }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="inline-tbl-actions">
+                      <button type="button" class="tbl-btn-edit"
+                        title="Use in Form" (click)="editCctnsAccused(item)">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- Form Fields (hidden in readonly mode) -->
+    <div class="person-card form-section-card appeal-sheet-card" *ngIf="!isReadonly">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="accusedName">Name <span class="required">*</span></label>
+          <input type="text" id="accusedName" formControlName="accusedName"
+            placeholder="Enter Name" autocomplete="off">
+          <span class="form-error"
+            *ngIf="accusedForm.get('accusedName')?.touched && accusedForm.get('accusedName')?.errors?.['required']">
+            Name is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="accusedAddress">Address <span class="required">*</span></label>
+          <input type="text" id="accusedAddress" formControlName="accusedAddress"
+            placeholder="Enter Address" autocomplete="off">
+          <span class="form-error"
+            *ngIf="accusedForm.get('accusedAddress')?.touched && accusedForm.get('accusedAddress')?.errors?.['required']">
+            Address is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Age <span class="required">*</span></label>
+          <input type="text" formControlName="accusedAge" placeholder="Enter Age"
+            (keypress)="restrictKeys.onlyNumber($event)" autocomplete="off">
+          <span class="form-error"
+            *ngIf="accusedForm.get('accusedAge')?.touched && accusedForm.get('accusedAge')?.errors?.['required']">
+            Age is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Gender <span class="required">*</span></label>
+          <ng-select [items]="genderDropdown" bindLabel="text" bindValue="value"
+            [compareWith]="compareWithFunc" placeholder="Select Gender"
+            formControlName="accusedGender" class="custom-ng-select" appendTo="body">
+          </ng-select>
+          <span class="form-error"
+            *ngIf="accusedForm.get('accusedGender')?.touched && accusedForm.get('accusedGender')?.errors?.['required']">
+            Gender is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Status <span class="required">*</span></label>
+          <ng-select [items]="statusDropdown" bindLabel="text" bindValue="value"
+            [compareWith]="compareWithFunc" placeholder="Select Status"
+            formControlName="accusedStatus" class="custom-ng-select" appendTo="body">
+          </ng-select>
+          <span class="form-error"
+            *ngIf="accusedForm.get('accusedStatus')?.touched && accusedForm.get('accusedStatus')?.errors?.['required']">
+            Status is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="accusedRemark">Remark <span class="required">*</span></label>
+          <input type="text" id="accusedRemark" formControlName="accusedRemark"
+            placeholder="Enter Remark" autocomplete="off">
+          <span class="form-error"
+            *ngIf="accusedForm.get('accusedRemark')?.touched && accusedForm.get('accusedRemark')?.errors?.['required']">
+            Remark is required
+          </span>
+        </div>
+
+        <!-- GOVT. ACCUSED FIELDS (type === 2) -->
+        <ng-container *ngIf="accusedForm.get('accusedType')?.value === 2">
+          <div class="form-group">
+            <label for="accusedDepartment">Department <span class="required">*</span></label>
+            <input type="text" id="accusedDepartment" formControlName="accusedDepartment"
+              placeholder="Enter Department" autocomplete="off">
+            <span class="form-error"
+              *ngIf="accusedForm.get('accusedDepartment')?.touched && accusedForm.get('accusedDepartment')?.errors?.['required']">
+              Department is required
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="accusedDesignation">Designation <span class="required">*</span></label>
+            <input type="text" id="accusedDesignation" formControlName="accusedDesignation"
+              placeholder="Enter Designation" autocomplete="off">
+            <span class="form-error"
+              *ngIf="accusedForm.get('accusedDesignation')?.touched && accusedForm.get('accusedDesignation')?.errors?.['required']">
+              Designation is required
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="accusedEmployeeId">Employee ID <span class="required">*</span></label>
+            <input type="text" id="accusedEmployeeId" formControlName="accusedEmployeeId"
+              placeholder="Enter Employee ID" autocomplete="off">
+            <span class="form-error"
+              *ngIf="accusedForm.get('accusedEmployeeId')?.touched && accusedForm.get('accusedEmployeeId')?.errors?.['required']">
+              Employee ID is required
+            </span>
+          </div>
+          <div class="form-group col-span-full">
+            <label class="ci-field-label">
+              Is Sanction required? / क्या Sanction आवश्यक है?
+              <span class="required">*</span>
+            </label>
+            <div class="radio-group radio-group-bordered">
+              <label class="radio-option">
+                <input type="radio" formControlName="isSanctionRequired" [value]="true" />
+                <span>Yes</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" formControlName="isSanctionRequired" [value]="false" />
+                <span>No</span>
+              </label>
+            </div>
+            <div *ngIf="accusedForm.get('isSanctionRequired')?.value === true" style="margin-top:12px;">
+              <label for="sanctionDocType2" style="display:block; margin-bottom:6px;">
+                Upload Sanction Document <span class="required">*</span>
+              </label>
+              <div class="file-upload-row">
+                <input type="file" id="sanctionDocType2" accept="application/pdf"
+                  (change)="onSanctionFileChange($event)">
+                <button *ngIf="sanctionFile?.file && !sanctionFile?.error"
+                  type="button" class="btn-preview-file" title="Preview"
+                  (click)="previewSanctionFile()">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                <button *ngIf="sanctionFile?.file"
+                  type="button" class="btn-remove-file" title="Remove"
+                  (click)="removeSanctionFile()">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <span class="form-hint">Only PDF, max 5MB</span>
+              <span *ngIf="sanctionFile?.error" class="form-error">{{ sanctionFile?.error }}</span>
+              <span *ngIf="sanctionFile?.file && !sanctionFile?.error" class="form-success">
+                <i class="fa-solid fa-check-circle"></i> {{ sanctionFile?.file?.name }}
+              </span>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- MP/MLA FIELDS (type === 3) -->
+        <ng-container *ngIf="accusedForm.get('accusedType')?.value === 3">
+          <div class="form-group">
+            <label>
+              Is the accused an MP/MLA? / क्या आरोपी सांसद/विधायक है?
+              <span class="required">*</span>
+            </label>
+            <ng-select [items]="mpMlaDropdown" bindLabel="text" bindValue="value"
+              placeholder="Select" formControlName="accusedMpMla"
+              class="custom-ng-select" appendTo="body" (change)="onMpMlaChange()">
+            </ng-select>
+            <span class="form-error"
+              *ngIf="accusedForm.get('accusedMpMla')?.touched && accusedForm.get('accusedMpMla')?.errors?.['required']">
+              This field is required
+            </span>
+          </div>
+          <div class="form-group" *ngIf="showConstituencyDetails">
+            <label for="constituencyDetails">
+              Constituency Details / निर्वाचन क्षेत्र का विवरण
+              <span class="required">*</span>
+            </label>
+            <input type="text" id="constituencyDetails"
+              formControlName="constituencyDetails"
+              placeholder="Enter Constituency Details" autocomplete="off">
+            <span class="form-error"
+              *ngIf="accusedForm.get('constituencyDetails')?.touched && accusedForm.get('constituencyDetails')?.errors?.['required']">
+              Constituency Details is required
+            </span>
+          </div>
+          <div class="form-group col-span-full">
+            <label class="ci-field-label">
+              Is Sanction required? / क्या Sanction आवश्यक है?
+              <span class="required">*</span>
+            </label>
+            <div class="radio-group radio-group-bordered">
+              <label class="radio-option">
+                <input type="radio" formControlName="isSanctionRequired" [value]="true" />
+                <span>Yes</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" formControlName="isSanctionRequired" [value]="false" />
+                <span>No</span>
+              </label>
+            </div>
+            <div *ngIf="accusedForm.get('isSanctionRequired')?.value === true" style="margin-top:12px;">
+              <label for="sanctionDocType3" style="display:block; margin-bottom:6px;">
+                Upload Sanction Document <span class="required">*</span>
+              </label>
+              <div class="file-upload-row">
+                <input type="file" id="sanctionDocType3" accept="application/pdf"
+                  (change)="onSanctionFileChange($event)">
+                <button *ngIf="sanctionFile?.file && !sanctionFile?.error"
+                  type="button" class="btn-preview-file" title="Preview"
+                  (click)="previewSanctionFile()">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                <button *ngIf="sanctionFile?.file"
+                  type="button" class="btn-remove-file" title="Remove"
+                  (click)="removeSanctionFile()">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <span class="form-hint">Only PDF, max 5MB</span>
+              <span *ngIf="sanctionFile?.error" class="form-error">{{ sanctionFile?.error }}</span>
+              <span *ngIf="sanctionFile?.file && !sanctionFile?.error" class="form-success">
+                <i class="fa-solid fa-check-circle"></i> {{ sanctionFile?.file?.name }}
+              </span>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Save Button -->
+        <div class="addbtn col-span-full">
+          <button type="button" class="btn-add-inline" (click)="addAccused()">
+            <i class="fa-solid fa-plus"></i> Save Accused
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Accused Table (always visible) -->
+    @if (accusedList.length) {
+      <div class="inline-grid-wrapper mt-3">
+        <table class="inline-grid-table">
+          <thead>
+            <tr>
+              <th>Sr No.</th>
+              <th>Name</th>
+              <th>Address</th>
+              <th>Age / Gender</th>
+              <th>Status</th>
+              <th>Remark</th>
+              <th>Type</th>
+              <th>Dept.</th>
+              <th>Designation</th>
+              <th>Emp. ID</th>
+              <th>MP/MLA</th>
+              <th>Sanction</th>
+              <th *ngIf="!isReadonly">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of accusedList; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td class="text-left">{{ item?.AccuseName }}</td>
+                <td>{{ item?.Address }}</td>
+                <td>{{ item?.Age }} / {{ item?.Gender == 1 ? 'M' : item?.Gender == 2 ? 'F' : 'O' }}</td>
+                <td>{{ item?.FIRStatusId }}</td>
+                <td>{{ item?.Remarks }}</td>
+                <td>{{ getAccusedTypeLabel(item?.AccusedType) }}</td>
+                <td>{{ item?.Department || '—' }}</td>
+                <td>{{ item?.Designation || '—' }}</td>
+                <td>{{ item?.EmployeeId || '—' }}</td>
+                <td>{{ getMpMlaLabel(item?.MpMlaType) }}</td>
+                <td>{{ item?.IsSanctionRequired ? 'Yes' : item?.AccusedType === 3 ? 'No' : '—' }}</td>
+                <td *ngIf="!isReadonly">
+                  <div class="inline-tbl-actions">
+                    <button type="button" class="tbl-btn-edit"
+                      (click)="editAccused(item)" title="Edit">
+                      <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </button>
+                    <button type="button" class="tbl-btn-delete"
+                      (click)="removeAccused(item?.AccusedId)" title="Delete">
+                      <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </form>
+</div>
+
+
+<!-- ===================== VICTIM / WITNESS SECTION ===================== -->
+<div class="person-section">
+  <form [formGroup]="victimWitnessForm">
+
+    <!-- Section Header + Radio -->
+    <div class="person-header" style="display:flex; align-items:center; gap:32px;">
+      <h3 class="section-title">पीड़ित / परिवादी विवरण (Victim)</h3>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" formControlName="isVictim" [value]="1" />
+          <span>Victim</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" formControlName="isVictim" [value]="2" />
+          <span>Witness</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- CCTNS Victim Preview Grid (only when not readonly) -->
+    @if (cctnsVictimList.length && !isFR && !isReadonly) {
+      <div style="margin-bottom:16px;">
+        <p class="ci-field-label" style="margin-bottom:8px;">
+          <i class="fa-solid fa-circle-info" style="color:#5a8bb8; margin-right:6px;"></i>
+          CCTNS Victim / Complainant Details
+          <span class="section-subtitle" style="margin-left:6px; font-weight:400;">(Click Edit to pre-fill form)</span>
+        </p>
+        <div class="inline-grid-wrapper">
+          <table class="inline-grid-table">
+            <thead>
+              <tr>
+                <th>Sr No.</th>
+                <th>Full Name</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>Police Station</th>
+                <th>District</th>
+                <th>State</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of cctnsVictimList; track $index) {
+                <tr>
+                  <td>{{ $index + 1 }}</td>
+                  <td class="text-left">{{ item.fullName }}</td>
+                  <td>{{ item.contactNumber }}</td>
+                  <td>{{ item.permanentAddress }}</td>
+                  <td>{{ item.policeStation }}</td>
+                  <td>{{ item.district }}</td>
+                  <td>{{ item.state }}</td>
+                  <td>
+                    <div class="inline-tbl-actions">
+                      <button type="button" class="tbl-btn-edit"
+                        title="Use in Form" (click)="editCctnsVictim(item)">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- Form Fields (hidden in readonly mode) -->
+    <div class="person-card form-section-card appeal-sheet-card" *ngIf="!isReadonly">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="victimWitnessName">Name <span class="required">*</span></label>
+          <input type="text" id="victimWitnessName" formControlName="victimWitnessName"
+            placeholder="Enter Name" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="victimWitnessAddress">Address <span class="required">*</span></label>
+          <input type="text" id="victimWitnessAddress" formControlName="victimWitnessAddress"
+            placeholder="Enter Address" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="victimWitnessAge">Age <span class="required">*</span></label>
+          <input type="text" id="victimWitnessAge" formControlName="victimWitnessAge"
+            placeholder="Enter Age" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label>Gender <span class="required">*</span></label>
+          <ng-select [items]="genderDropdown" bindLabel="text" bindValue="value"
+            [compareWith]="compareWithFunc" placeholder="Select Gender"
+            formControlName="victimWitnessGender" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>Status <span class="required">*</span></label>
+          <ng-select [items]="statusDropdown" bindLabel="text" bindValue="value"
+            [compareWith]="compareWithFunc" placeholder="Select Status"
+            formControlName="victimWitnessStatus" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label for="victimWitnessRemark">Remark <span class="required">*</span></label>
+          <input type="text" id="victimWitnessRemark" formControlName="victimWitnessRemark"
+            placeholder="Enter Remark" autocomplete="off">
+        </div>
+
+        <!-- Save Button -->
+        <div class="addbtn">
+          <button type="button" class="btn-add-inline" (click)="addVictimWitness()">
+            <i class="fa-solid fa-plus"></i>
+            Save {{ victimWitnessForm.value.isVictim == 1 ? 'Victim' : 'Witness' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Victim/Witness Table (always visible) -->
+    @if (victimWitnessList.length) {
+      <div class="inline-grid-wrapper mt-3"
+        [class.mt-3]="isReadonly"
+        [class.person-card]="isReadonly">
+        <table class="inline-grid-table">
+          <thead>
+            <tr>
+              <th>Sr No.</th>
+              <th>Name</th>
+              <th>Address</th>
+              <th>Age / Gender</th>
+              <th>Status</th>
+              <th>Remark</th>
+              <th *ngIf="!isReadonly">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of victimWitnessList; track $index) {
+              <tr>
+                <td>{{ $index + 1 }}</td>
+                <td class="text-left">{{ item?.Name }}</td>
+                <td>{{ item?.Address }}</td>
+                <td>{{ item?.Age }} / {{ item?.Gender == 1 ? 'M' : item?.Gender == 2 ? 'F' : 'O' }}</td>
+                <td>{{ item?.Status }}</td>
+                <td>{{ item?.Remark }}</td>
+                <td *ngIf="!isReadonly">
+                  <div class="inline-tbl-actions">
+                    <button type="button" class="tbl-btn-edit"
+                      (click)="editVictimWitness(item)" title="Edit">
+                      <i class="fa-solid fa-pen-to-square"></i> Edit
+                    </button>
+                    <button type="button" class="tbl-btn-delete"
+                      (click)="removeVictimWitness(item?.Id)" title="Delete">
+                      <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </form>
+</div>

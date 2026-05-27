@@ -1,0 +1,211 @@
+<div class="forms">
+  <div class="complain-form">
+    <div class="section-header section-header--highlight mb-4" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-building-columns filter-header-icon"></i>
+        <h3 class="filter-header-title">CNR Case e-Court Details</h3>
+      </div>
+      <button type="button" class="filter-toggle-btn" (click)="back()">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+      </button>
+    </div>
+
+    @if (cnrSearchResult) {
+      <div class="e-court-report">
+        @if (isFirDetailsMissing) {
+          <div class="person-card mb-4" style="padding:16px;">
+            <p style="margin:0;">
+              FIR details not available for this CNR.
+              Case Type: <strong>{{ cnrSearchResult?.type_name || '--' }}</strong>,
+              CNR: <strong>{{ cnrSearchResult?.cino || '--' }}</strong>
+            </p>
+          </div>
+        }
+
+        <div class="e-court-report__content">
+          <div class="e-court-report__hero">
+            <div class="e-court-report__hero-main">
+              <div class="e-court-report__hero-badge">CNR</div>
+              <div>
+                <div class="e-court-report__hero-title">{{ cnrSearchResult.cino || '--' }}</div>
+                <div class="e-court-report__hero-subtitle">
+                  {{ cnrSearchResult.type_name || '--' }} | {{ registrationNumber }}
+                </div>
+              </div>
+            </div>
+            <div class="e-court-report__hero-stats">
+              <div class="e-court-report__stat">
+                <span class="e-court-report__stat-label">Stage</span>
+                <strong>{{ cnrSearchResult.purpose_name || '--' }}</strong>
+              </div>
+              <div class="e-court-report__stat">
+                <span class="e-court-report__stat-label">Next Hearing</span>
+                <strong>{{ cnrSearchResult.date_next_list ? (cnrSearchResult.date_next_list | date : 'dd-MM-yyyy') : '--' }}</strong>
+              </div>
+              <div class="e-court-report__stat">
+                <span class="e-court-report__stat-label">Disposal</span>
+                <strong>{{ cnrSearchResult.disp_name || '--' }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-court-report__two-col">
+            <div class="e-court-report__section">
+              <div class="e-court-report__section-title">Acts</div>
+              <div class="e-court-report__table-shell">
+                <table class="e-court-report__table">
+                  <thead>
+                    <tr>
+                      <th>Under Act(s)</th>
+                      <th>Under Section(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let act of acts">
+                      <td>{{ act.actname || '--' }}</td>
+                      <td>{{ act.section || '--' }}</td>
+                    </tr>
+                    <tr *ngIf="!acts.length">
+                      <td colspan="2" class="e-court-report__empty">No acts available.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="e-court-report__section">
+              <div class="e-court-report__section-title">FIR Details</div>
+              <div class="e-court-report__info-grid e-court-report__info-grid--compact">
+                <div class="e-court-report__info-item">
+                  <span>Police Station</span>
+                  <strong>{{ cnrSearchResult.police_station || '--' }}</strong>
+                </div>
+                <div class="e-court-report__info-item">
+                  <span>FIR Number</span>
+                  <strong>{{ cnrSearchResult.fir_no || '--' }}</strong>
+                </div>
+                <div class="e-court-report__info-item">
+                  <span>Year</span>
+                  <strong>{{ cnrSearchResult.fir_year || '--' }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-court-report__section">
+            <div class="e-court-report__section-title">Case Details</div>
+            <div class="e-court-report__info-grid">
+              <div class="e-court-report__info-item">
+                <span>Case Type</span>
+                <strong>{{ cnrSearchResult.type_name || '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Filing Number</span>
+                <strong>{{ filingNumber }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Filing Date</span>
+                <strong>{{ cnrSearchResult.date_of_filing ? (cnrSearchResult.date_of_filing | date : 'dd-MM-yyyy') : '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Registration Number</span>
+                <strong>{{ registrationNumber }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Registration Date</span>
+                <strong>{{ cnrSearchResult.dt_regis ? (cnrSearchResult.dt_regis | date : 'dd-MM-yyyy') : '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item e-court-report__info-item--accent">
+                <span>CNR Number</span>
+                <strong>{{ cnrSearchResult.cino || '--' }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-court-report__section">
+            <div class="e-court-report__section-title">Case Status</div>
+            <div class="e-court-report__info-grid">
+              <div class="e-court-report__info-item">
+                <span>First Hearing Date</span>
+                <strong>{{ cnrSearchResult.date_first_list ? (cnrSearchResult.date_first_list | date : 'dd-MM-yyyy') : '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Next Hearing Date</span>
+                <strong>{{ cnrSearchResult.date_next_list ? (cnrSearchResult.date_next_list | date : 'dd-MM-yyyy') : '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Decision Date</span>
+                <strong>{{ cnrSearchResult.date_of_decision ? (cnrSearchResult.date_of_decision | date : 'dd-MM-yyyy') : '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Stage of Case</span>
+                <strong>{{ cnrSearchResult.purpose_name || '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Nature of Disposal</span>
+                <strong>{{ cnrSearchResult.disp_name || '--' }}</strong>
+              </div>
+              <div class="e-court-report__info-item">
+                <span>Court Number and Judge</span>
+                <strong>{{ courtAndJudge }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-court-report__two-col">
+            <div class="e-court-report__section e-court-report__section--party">
+              <div class="e-court-report__section-title">Petitioner and Advocate</div>
+              <div class="e-court-report__party-card">
+                <div class="e-court-report__party-label">Petitioner</div>
+                <div class="e-court-report__party-name">{{ cnrSearchResult.pet_name || '--' }}</div>
+                <div class="e-court-report__party-advocate">Advocate: {{ cnrSearchResult.pet_adv || '--' }}</div>
+              </div>
+            </div>
+
+            <div class="e-court-report__section e-court-report__section--party">
+              <div class="e-court-report__section-title">Respondent and Advocate</div>
+              <div class="e-court-report__party-card">
+                <div class="e-court-report__party-label">Respondent</div>
+                <div class="e-court-report__party-name">{{ cnrSearchResult.res_name || '--' }}</div>
+                <div class="e-court-report__party-advocate">Advocate: {{ cnrSearchResult.res_adv || '--' }}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="e-court-report__section">
+            <div class="e-court-report__section-title e-court-report__section-title--alert">History of Case Hearing</div>
+            <div class="e-court-report__table-scroll e-court-report__table-scroll--history">
+              <table class="e-court-report__table e-court-report__table--history">
+                <thead>
+                  <tr>
+                    <th>Sr No.</th>
+                    <th>Registration No.</th>
+                    <th>Judge</th>
+                    <th>Business On Date</th>
+                    <th>Hearing Date</th>
+                    <th>Purpose of hearing</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let history of historyOfCaseHearing; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ getHistoryRegistrationNo(history) }}</td>
+                    <td>{{ getHistoryJudge(history) }}</td>
+                    <td>{{ formatDisplayDate(getHistoryBusinessOnDate(history)) }}</td>
+                    <td>{{ formatDisplayDate(getHistoryHearingDate(history)) }}</td>
+                    <td>{{ getHistoryPurpose(history) }}</td>
+                  </tr>
+                  <tr *ngIf="!historyOfCaseHearing.length">
+                    <td colspan="6" class="e-court-report__empty">No hearing history available.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+

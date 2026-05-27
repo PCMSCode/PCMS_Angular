@@ -1,0 +1,187 @@
+<div class="forms">
+  <div class="complain-form">
+    <div class="person-card">
+      <div class="section-header mb-6">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-building-shield filter-header-icon"></i>
+          <h3 class="filter-header-title">
+            {{ editPoliceStation ? 'Edit / Update' : 'Add' }} Police Station
+          </h3>
+        </div>
+
+        <button type="button" class="filter-toggle-btn" (click)="onCancel()">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back
+        </button>
+      </div>
+
+      <form [formGroup]="addPoliceStationForm">
+        <div class="form-grid">
+
+          @if (editPoliceStation) {
+            <div class="form-group col-span-full">
+              <div class="status-chip" style="justify-content:flex-start; gap:10px; flex-wrap:wrap;">
+                <span><strong>Police Range:</strong> {{ editPoliceStation?.RangeNameEng || '-' }} / {{ editPoliceStation?.RangeNameHindi || '-' }}</span>
+                <span><strong>Police Station District:</strong> {{ editPoliceStation?.PoliceDistrictNameEng || '-' }} / {{ editPoliceStation?.PoliceDistrictNameHindi || '-' }}</span>
+                <span><strong>Police Station Circle:</strong> {{ editPoliceStation?.CircleNameEng || '-' }} / {{ editPoliceStation?.CircleNameHindi || '-' }}</span>
+              </div>
+            </div>
+          }
+
+          <div class="form-group">
+            <label for="division">
+              <i class="fa-solid fa-building-columns filter-label-icon"></i>
+              Division
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <ng-select
+              [items]="divisionDropdown"
+              bindLabel="text"
+              bindValue="value"
+              [compareWith]="compareWithFunc"
+              placeholder="Select Division"
+              formControlName="division"
+              class="custom-ng-select"
+              id="division"
+              (change)="getDistrictDropdown()"
+              appendTo="body">
+            </ng-select>
+          </div>
+
+          <div class="form-group">
+            <label for="district">
+              <i class="fa-solid fa-map-location-dot filter-label-icon"></i>
+              District
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <ng-select
+              [items]="districtDropdown"
+              bindLabel="text"
+              bindValue="value"
+              [compareWith]="compareWithFunc"
+              placeholder="Select District"
+              formControlName="district"
+              class="custom-ng-select"
+              id="district"
+              (change)="getOfficeDropdown()"
+              appendTo="body">
+            </ng-select>
+          </div>
+
+          <div class="form-group">
+            <label for="office">
+              <i class="fa-solid fa-building filter-label-icon"></i>
+              Office
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <ng-select
+              [items]="officeDropdown"
+              bindLabel="text"
+              bindValue="value"
+              [compareWith]="compareWithFunc"
+              placeholder="Select Office"
+              formControlName="office"
+              class="custom-ng-select"
+              id="office"
+              (change)="getCourtDropdown()"
+              appendTo="body">
+            </ng-select>
+          </div>
+
+          <div class="form-group">
+            <label for="court">
+              <i class="fa-solid fa-scale-balanced filter-label-icon"></i>
+              Judicial Court
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <ng-select
+              [items]="courtDropdown"
+              bindLabel="text"
+              bindValue="value"
+              [compareWith]="compareWithFunc"
+              placeholder="Select Judicial Court"
+              formControlName="court"
+              class="custom-ng-select"
+              id="court"
+              appendTo="body">
+            </ng-select>
+          </div>
+
+          <div class="form-group">
+            <label for="policeCircle">
+              <i class="fa-solid fa-circle-dot filter-label-icon"></i>
+              Police Circle
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <ng-select
+              [items]="policeCircleDropdown"
+              bindLabel="text"
+              bindValue="value"
+              [compareWith]="compareWithFunc"
+              placeholder="Select Police Circle"
+              formControlName="policeCircle"
+              class="custom-ng-select"
+              id="policeCircle"
+              appendTo="body">
+            </ng-select>
+          </div>
+
+          <div class="form-group">
+            <label for="policeStationCode">
+              <i class="fa-solid fa-hashtag filter-label-icon"></i>
+              Police Station Code
+            </label>
+            <input
+              type="text"
+              id="policeStationCode"
+              formControlName="policeStationCode"
+              placeholder="Auto"
+              autocomplete="off"
+              class="filter-select"
+              readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="stationEng">
+              <i class="fa-solid fa-font filter-label-icon"></i>
+              Police Station English
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <input
+              type="text"
+              id="stationEng"
+              formControlName="stationEng"
+              placeholder="Enter Police Station English"
+              autocomplete="off"
+              class="filter-select">
+          </div>
+
+          <div class="form-group">
+            <label for="stationHin">
+              <i class="fa-solid fa-language filter-label-icon"></i>
+              Police Station Hindi
+            </label>
+            <input
+              type="text"
+              id="stationHin"
+              formControlName="stationHin"
+              placeholder="Enter Police Station Hindi"
+              autocomplete="off"
+              class="filter-select">
+          </div>
+
+          <div class="filter-btn-group">
+            <button type="button" (click)="onSave()" class="btn-submit flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save
+            </button>
+            <button type="button" (click)="onCancel()" class="btn-clear flex items-center gap-2">
+              <i class="fa-solid fa-xmark"></i>
+              Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

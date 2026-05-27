@@ -1,0 +1,91 @@
+<div class="forms">
+  <div class="complain-form">
+    <div class="person-card">
+      <div class="section-header mb-6">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-building filter-header-icon"></i>
+          <h3 class="filter-header-title">
+            {{ editFirDept ? 'Edit / Update' : 'Add' }} FIR Department
+          </h3>
+        </div>
+
+        <button type="button" class="filter-toggle-btn" (click)="onCancel()">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back
+        </button>
+      </div>
+
+      <form [formGroup]="addFirDeptForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firDeptNameEng">
+              <i class="fa-solid fa-building filter-label-icon"></i>
+              FIR Department (English)
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <input type="text" id="firDeptNameEng" formControlName="firDeptNameEng" placeholder="Enter FIR Department (English)"
+              autocomplete="off" (keypress)="restrictChar.onlyAlphabets($event)" class="filter-select">
+            <div
+              *ngIf="addFirDeptForm.get('firDeptNameEng')?.hasError('required') && addFirDeptForm.get('firDeptNameEng')?.touched"
+              class="form-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              FIR Department Name is required
+            </div>
+            <div
+              *ngIf="addFirDeptForm.get('firDeptNameEng')?.hasError('pattern') && addFirDeptForm.get('firDeptNameEng')?.touched"
+              class="form-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              FIR Department Name should only contain alphabets
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="firDeptNameHindi">
+              <i class="fa-solid fa-building filter-label-icon"></i>
+              FIR Department (Hindi)
+            </label>
+            <input type="text" id="firDeptNameHindi" formControlName="firDeptNameHindi"
+              placeholder="Enter FIR Department (Hindi)" autocomplete="off" class="filter-select">
+            <div
+              *ngIf="addFirDeptForm.get('firDeptNameHindi')?.hasError('unsafeText') && addFirDeptForm.get('firDeptNameHindi')?.touched"
+              class="form-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Please enter a valid Hindi name
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="shortName">
+              <i class="fa-solid fa-tag filter-label-icon"></i>
+              FIR Department Short Name
+              <sup class="text-red-500 text-base ml-0.5">*</sup>
+            </label>
+            <input type="text" id="shortName" formControlName="shortName" placeholder="Enter Short Name"
+              autocomplete="off" (keypress)="restrictChar.onlyAlphabets($event)" class="filter-select">
+            <div *ngIf="addFirDeptForm.get('shortName')?.hasError('required') && addFirDeptForm.get('shortName')?.touched"
+              class="form-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Short Name is required
+            </div>
+            <div *ngIf="addFirDeptForm.get('shortName')?.hasError('pattern') && addFirDeptForm.get('shortName')?.touched"
+              class="form-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Short Name should only contain alphabets
+            </div>
+          </div>
+
+          <div class="filter-btn-group">
+            <button type="button" (click)="onSave()" class="btn-submit flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save
+            </button>
+            <button type="button" (click)="onCancel()" class="btn-clear flex items-center gap-2">
+              <i class="fa-solid fa-xmark"></i>
+              Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

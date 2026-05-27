@@ -1,0 +1,399 @@
+<!-- ===================== COMPLAINT REGISTER FORM ===================== -->
+<div class="forms">
+    <form [formGroup]="complaintRegForm">
+        <div class="complain-form">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Complaint No. (अल्फान्यूमेरिक) <span class="required">*</span></label>
+                    <input type="text" formControlName="complaintNo" placeholder="Enter Complaint No">
+                </div>
+                <div class="form-group">
+                    <label>Complaint Date <span class="required">*</span></label>
+                    <app-date-picker formControlName="complaintDate"></app-date-picker>
+                </div>
+                <div class="form-group">
+                    <label>Complaint Type (परिवाद का प्रकार) <span class="required">*</span></label>
+                    <ng-select [items]="complaintTypeDropdown" bindLabel="text" bindValue="value"
+                        formControlName="complaintType" placeholder="Select Complaint Type"
+                        [clearable]="true" [searchable]="false">
+                    </ng-select>
+                </div>
+            </div>
+
+            <!-- ===================== OFFENCE CLASSIFICATION SECTION ===================== -->
+            <div class="offence-section form-section-card appeal-sheet-card mt-4" *ngIf="isPrivateComplaint || isGovernmentComplaint">
+
+                <div class="person-header">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-scale-balanced" style="color:#5a8bb8;font-size:15px;"></i>
+                        <h3 class="section-title">Offence Classification</h3>
+                        <span class="count-badge" *ngIf="chargeSheetCrimeList.length">
+                            {{ chargeSheetCrimeList.length }}
+                        </span>
+                    </div>
+                    <p class="section-subtitle">Select classification, act and sections, then add them to the list.</p>
+                </div>
+
+                <form [formGroup]="chargeSheetForm">
+
+                    <!-- Input Row -->
+                    <div class="classification-row">
+
+                        <div class="form-group">
+                            <label for="classification">
+                                अपराध का वर्गीकरण (Classification) <span class="required">*</span>
+                            </label>
+                            <ng-select [items]="classificationDropdown" bindLabel="text"
+                                (change)="getActsDropdown()" bindValue="value"
+                                placeholder="Select Classification" formControlName="classification"
+                                class="custom-ng-select" id="classification">
+                            </ng-select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="acts">
+                                अधिनियम (Acts) <span class="required">*</span>
+                            </label>
+                            <ng-select [items]="actsDropdown" bindLabel="text" bindValue="value"
+                                (change)="getCrimeSubActDropdown()" placeholder="Select Act"
+                                formControlName="acts" class="custom-ng-select" id="acts">
+                            </ng-select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sections">
+                                धाराएँ (Sections) <span class="required">*</span>
+                            </label>
+                            <ng-select [items]="sectionsDropdown" bindLabel="text" bindValue="value"
+                                placeholder="Select Section" formControlName="sections"
+                                class="custom-ng-select" id="sections">
+                            </ng-select>
+                        </div>
+
+                        <!-- Add mode -->
+                        <div class="addbtn" *ngIf="!isEditingCrime">
+                            <button type="button" class="btn-add-inline"  (click)="addChargeSheetCrime()">
+                                <i class="fa-solid fa-plus"></i> Add
+                            </button>
+                        </div>
+
+                        <!-- Edit mode -->
+                        <div class="addbtn edit-mode-btns" *ngIf="isEditingCrime">
+                            <button type="button" class="btn-list-update-icon"
+                                (click)="addChargeSheetCrime()" title="Update">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                            <button type="button" class="btn-list-cancel"
+                                (click)="cancelEditCrime()" title="Cancel">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                    <!-- / classification-row -->
+
+                    <!-- Classification Table — only renders when list has data -->
+                    @if (chargeSheetCrimeList.length) {
+                    <div class="inline-grid-wrapper mt-4">
+                        <table class="inline-grid-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:60px;">Sr No.</th>
+                                    <th>Classification</th>
+                                    <th>Act</th>
+                                    <th>Section</th>
+                                    <th style="width:130px;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (item of chargeSheetCrimeList; track $index) {
+                                <tr [class.editing-row]="editingCrimeIndex === $index">
+                                    <td>{{ $index + 1 }}</td>
+                                    <td class="text-left">{{ item?.classification?.text }}</td>
+                                    <td>{{ item?.act?.text }}</td>
+                                    <td>{{ item?.section?.text }}</td>
+                                    <td>
+                                        <div class="inline-tbl-actions">
+                                            <button type="button" class="tbl-btn-edit"
+                                                (click)="editChargeSheetCrime($index)" title="Edit">
+                                                <i class="fa-solid fa-pen-to-square"></i>                                             
+                                            </button>
+                                            <button type="button" class="tbl-btn-delete"
+                                                (click)="confirmRemoveChargeSheetCrime($index)" title="Delete">
+                                                <i class="fa-solid fa-trash-can"></i>                                            
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    }
+
+                </form>
+            </div>
+            <!-- ===================== END OFFENCE CLASSIFICATION ===================== -->
+
+            <!-- Department and Officer -->
+            <div class="form-grid mt-4" *ngIf="isGovernmentComplaint">
+                <div class="form-group">
+                    <label>Department <span class="required">*</span></label>
+                    <ng-select [items]="deptDropdown" bindLabel="text" bindValue="value"
+                        formControlName="department" placeholder="Select Department" appendTo="body">
+                    </ng-select>
+                </div>
+                <div class="form-group officer-field-span">
+                    <label>Officer Name & Designation <span class="required">*</span></label>
+                    <input type="text" formControlName="officeranddesignation"
+                        placeholder="Enter Officer Name & Designation">
+                </div>
+            </div>
+
+            <!-- Brief Description -->
+            <div class="form-grid mt-4" *ngIf="isPrivateComplaint || isGovernmentComplaint">
+                <div class="form-group full-width-grid">
+                    <label>Brief Description of Offence <span class="required">*</span></label>
+                    <textarea rows="4" formControlName="descOffence" placeholder="Enter Description"></textarea>
+                </div>
+            </div>
+
+            <!-- ===================== PERSON SECTION ===================== -->
+            <div class="person-section" *ngIf="isPrivateComplaint || isGovernmentComplaint">
+                <div class="offence-section form-section-card appeal-sheet-card" style="margin-top: 20px;">
+
+                    <div class="person-header">
+                        <div class="flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-user-group" style="color:#5a8bb8;font-size:15px;"></i>
+                            <h3 class="section-title">Person(s) Against Whom Case is Filed</h3>
+                            <span class="count-badge" *ngIf="personList.length">
+                                {{ personList.length }}
+                            </span>
+                        </div>
+                        <p class="section-subtitle">Add one or more persons related to this complaint.</p>
+                    </div>
+
+                    <form [formGroup]="personTempForm">
+
+                        <!-- Input Row -->
+                        <div class="person-input-row">
+
+                            <div class="form-group">
+                                <label>Name <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter Name"
+                                    formControlName="caseFiledAgainstName" class="person-input">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Address <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter Address"
+                                    formControlName="caseFiledAgainstAddress" class="person-input">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Designation <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter Designation"
+                                    formControlName="caseFiledAgainstDesignation" class="person-input">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Institution <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter Institution"
+                                    formControlName="caseFiledAgainstInstituation" class="person-input">
+                            </div>
+
+                            <!-- Add mode -->
+                            <div class="person-btn-cell" *ngIf="!isEditingPerson">
+                                <button type="button" class="btn-add-inline"  (click)="addPersonToList()">
+                                    <i class="fa-solid fa-user-plus"></i> Add
+                                </button>
+                            </div>
+
+                            <!-- Edit mode -->
+                            <div class="person-btn-cell edit-mode-btns" *ngIf="isEditingPerson">
+                                <button type="button" class="btn-list-update-icon"
+                                    (click)="addPersonToList()" title="Update">
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
+                                <button type="button" class="btn-list-cancel"
+                                    (click)="cancelEdit()" title="Cancel">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                        <!-- / person-input-row -->
+
+                        <!-- Person Table — only renders when list has data -->
+                        @if (personList.length) {
+                        <div class="inline-grid-wrapper mt-4">
+                            <table class="inline-grid-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:60px;">Sr No.</th>
+                                        <th>Name</th>
+                                        <th>Address</th>
+                                        <th>Designation</th>
+                                        <th>Institution</th>
+                                        <th style="width:130px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (item of personList; track $index) {
+                                    <tr [class.editing-row]="editingPersonIndex === $index">
+                                        <td>{{ $index + 1 }}</td>
+                                        <td class="text-left">{{ item.caseFiledAgainstName }}</td>
+                                        <td class="text-left">{{ item.caseFiledAgainstAddress }}</td>
+                                        <td>{{ item.caseFiledAgainstDesignation }}</td>
+                                        <td>{{ item.caseFiledAgainstInstituation }}</td>
+                                        <td>
+                                            <div class="inline-tbl-actions">
+                                                <button type="button" class="tbl-btn-edit"
+                                                    (click)="editPerson($index)" title="Edit">
+                                                    <i class="fa-solid fa-pen-to-square"></i>                                                   
+                                                </button>
+                                                <button type="button" class="tbl-btn-delete"
+                                                    (click)="confirmRemovePerson($index)" title="Delete">
+                                                    <i class="fa-solid fa-trash-can"></i>                                                  
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        }
+
+                    </form>
+                </div>
+            </div>
+            <!-- ===================== END PERSON SECTION ===================== -->
+
+            <!-- ===================== DATE + DOCUMENT UPLOAD ===================== -->
+            <div class="document-upload-row" style="margin-top: 20px;">
+
+                <div class="form-group">
+                    <label>Date filed in Court <span class="required">*</span></label>
+                    <app-date-picker formControlName="datefiledincourt"></app-date-picker>
+                </div>
+
+                <div class="form-group">
+                    <label for="chargeSheetDocs">
+                        Complaint First Page <span class="required">*</span>
+                        <span class="section-subtitle">(Mandatory)</span>
+                    </label>
+                    <div class="file-upload-row">
+                        <input type="file" id="chargeSheetDocs" accept="application/pdf"
+                            (change)="onFileChange($event, fileType.chargeSheetDocs)">
+                        <button *ngIf="files[fileType.chargeSheetDocs]?.file && !files[fileType.chargeSheetDocs]?.error"
+                            type="button" class="btn-preview-file" title="Preview File"
+                            (click)="viewFile(fileType.chargeSheetDocs)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <button *ngIf="files[fileType.chargeSheetDocs]?.file"
+                            type="button" class="btn-remove-file" title="Remove File"
+                            (click)="confirmDeleteFile(fileType.chargeSheetDocs)">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <span class="form-hint">Only PDF, max 5MB</span>
+                    <span *ngIf="files[fileType.chargeSheetDocs]?.error" class="form-error">
+                        {{ files[fileType.chargeSheetDocs]?.error }}
+                    </span>
+                    <span *ngIf="files[fileType.chargeSheetDocs]?.file && !files[fileType.chargeSheetDocs]?.error"
+                        class="form-success">
+                        <i class="fa-solid fa-check-circle"></i>
+                        {{ files[fileType.chargeSheetDocs]!.file.name }}
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullChargeSheetDocs">
+                        Full Complaint PDF <span class="section-subtitle">(Optional)</span>
+                    </label>
+                    <div class="file-upload-row">
+                        <input type="file" id="fullChargeSheetDocs" accept="application/pdf"
+                            (change)="onFileChange($event, fileType.fullChargeSheetDocs)">
+                        <button *ngIf="files[fileType.fullChargeSheetDocs]?.file && !files[fileType.fullChargeSheetDocs]?.error"
+                            type="button" class="btn-preview-file" title="Preview File"
+                            (click)="viewFile(fileType.fullChargeSheetDocs)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <button *ngIf="files[fileType.fullChargeSheetDocs]?.file"
+                            type="button" class="btn-remove-file" title="Remove File"
+                            (click)="confirmDeleteFile(fileType.fullChargeSheetDocs)">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <span class="form-hint">Only PDF, max 5MB</span>
+                    <span *ngIf="files[fileType.fullChargeSheetDocs]?.error" class="form-error">
+                        {{ files[fileType.fullChargeSheetDocs]?.error }}
+                    </span>
+                    <span *ngIf="files[fileType.fullChargeSheetDocs]?.file && !files[fileType.fullChargeSheetDocs]?.error"
+                        class="form-success">
+                        <i class="fa-solid fa-check-circle"></i>
+                        {{ files[fileType.fullChargeSheetDocs]!.file.name }}
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="otherDocs">
+                        Upload Other Doc. (If any) <span class="section-subtitle">(Optional)</span>
+                    </label>
+                    <div class="file-upload-row">
+                        <input type="file" id="otherDocs" accept="application/pdf"
+                            (change)="onFileChange($event, fileType.otherDocs)">
+                        <button *ngIf="files[fileType.otherDocs]?.file && !files[fileType.otherDocs]?.error"
+                            type="button" class="btn-preview-file" title="Preview File"
+                            (click)="viewFile(fileType.otherDocs)">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                        <button *ngIf="files[fileType.otherDocs]?.file"
+                            type="button" class="btn-remove-file" title="Remove File"
+                            (click)="confirmDeleteFile(fileType.otherDocs)">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <span class="form-hint">Only PDF, max 5MB</span>
+                    <span *ngIf="files[fileType.otherDocs]?.error" class="form-error">
+                        {{ files[fileType.otherDocs]?.error }}
+                    </span>
+                    <span *ngIf="files[fileType.otherDocs]?.file && !files[fileType.otherDocs]?.error"
+                        class="form-success">
+                        <i class="fa-solid fa-check-circle"></i>
+                        {{ files[fileType.otherDocs]!.file.name }}
+                    </span>
+                </div>
+
+            </div>
+            <!-- ===================== END DATE + DOCUMENT UPLOAD ===================== -->
+
+            <!-- Declaration Checkbox -->
+            <div class="checkbox-group">
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" formControlName="isDeclarationAccepted"
+                        class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+                    <span class="text-sm font-semibold text-gray-700">
+                        I hereby declare that the information provided is true and correct.
+                    </span>
+                </label>
+            </div>
+
+            <!-- ===================== BOTTOM ACTION BAR ===================== -->
+            <div class="form-actions">
+                <button type="button" class="btn-back" (click)="onBack()">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+                <ng-container *ngIf="isPrivateComplaint || isGovernmentComplaint">
+                    <button type="button" class="btn-clear" (click)="onClear()">Clear</button>
+                    <button type="submit" class="btn-submit" [disabled]="complaintRegForm.invalid"
+                        (click)="onSubmit()">Submit</button>
+                </ng-container>
+            </div>
+            <!-- ===================== END BOTTOM ACTION BAR ===================== -->
+
+        </div>
+    </form>
+</div>

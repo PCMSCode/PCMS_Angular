@@ -1,0 +1,212 @@
+<div class="forms">
+  <div class="complain-form">
+
+    <!-- ===================== FILTER SECTION ===================== -->
+    <div class="filter-card mb-5">
+
+      <!-- Filter Header -->
+      <div class="filter-card-header" (click)="toggleForm()">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-filter filter-header-icon"></i>
+          <h3 class="filter-header-title">Police Station Filter</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="filter-toggle-btn">
+            <i class="fa-solid" [ngClass]="isFormCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+            {{ buttonText }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Form -->
+      <div [@slideInOut]="animationState" [hidden]="isFormCollapsed">
+        <div class="filter-card-body">
+          <form [formGroup]="policeDistrictFilterForm">
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="division">
+                  <i class="fa-solid fa-building-columns filter-label-icon"></i>
+                  Division
+                </label>
+                <ng-select
+                  [items]="divisionDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Division"
+                  formControlName="division"
+                  class="custom-ng-select"
+                  id="division"
+                  (change)="getDistrictDropdown()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="district">
+                  <i class="fa-solid fa-map-location-dot filter-label-icon"></i>
+                  District
+                </label>
+                <ng-select
+                  [items]="districtDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select District"
+                  formControlName="district"
+                  class="custom-ng-select"
+                  id="district"
+                  (change)="getOfficeDropdown()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="office">
+                  <i class="fa-solid fa-building filter-label-icon"></i>
+                  Office
+                </label>
+                <ng-select
+                  [items]="officeDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Office"
+                  formControlName="office"
+                  class="custom-ng-select"
+                  id="office"
+                  (change)="getCourtDropdown()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="court">
+                  <i class="fa-solid fa-scale-balanced filter-label-icon"></i>
+                  Court
+                </label>
+                <ng-select
+                  [items]="courtDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Court"
+                  formControlName="court"
+                  class="custom-ng-select"
+                  id="court"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <!-- Police Circle -->
+              <div class="form-group">
+                <label for="policeCircle">
+                  <i class="fa-solid fa-circle-dot filter-label-icon"></i>
+                  Police Circle
+                </label>
+                <ng-select
+                  [items]="policeCircleDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Police Circle"
+                  formControlName="policeCircle"
+                  class="custom-ng-select"
+                  id="policeCircle"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <!-- Search / Reset Buttons -->
+              <div class="filter-btn-group">
+                <button type="button" (click)="onSearch()" class="btn-search flex items-center gap-2">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  Search
+                </button>
+                <button type="button" (click)="resetFilter()" class="btn-clear flex items-center gap-2">
+                  <i class="fa-solid fa-rotate-left"></i>
+                  Reset
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+    <!-- END FILTER SECTION -->
+
+    <!-- ===================== TABLE SECTION ===================== -->
+    <div class="person-card">
+
+      <!-- Table Header Row -->
+      <div class="section-header section-header--highlight mb-4">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-table-list filter-header-icon"></i>
+          <h3 class="filter-header-title">Police Station List</h3>
+        </div>
+        <div class="action-bar-actions">
+          <button
+            type="button"
+            class="action-icon-btn action-icon-btn--excel"
+            (click)="exportExcel()"
+            title="Export To Excel"
+            aria-label="Export To Excel">
+            <img src="assets/excel-file.png" alt="excel">
+          </button>
+          <button
+            type="button"
+            class="action-icon-btn action-icon-btn--pdf"
+            (click)="exportPDF()"
+            title="Export To PDF"
+            aria-label="Export To PDF">
+            <img src="assets/pdf.png" alt="pdf">
+          </button>
+         
+        </div>
+      </div>
+
+      <!-- AG Grid -->
+      <div class="grid-table-wrapper mb-4">
+        <ag-grid-angular
+          class="ag-theme-quartz"
+          style="height: 500px; width: 100%;"
+          [rowData]="policeStationList"
+          [columnDefs]="colDef"
+          [pagination]="false">
+        </ag-grid-angular>
+      </div>
+
+      <!-- ===================== BOTTOM ACTION BAR ===================== -->
+      <div class="action-bar action-bar--highlight action-bar--single-column">
+
+        <div class="pagination-section pagination-section--right">
+          <div class="total-record">
+            Total Records: <strong>{{ totalRecords }}</strong>
+          </div>
+          <div class="page-size">
+            Show:
+            <select
+              id="pageSize"
+              (change)="onPageSizeChanged($event)"
+              [(ngModel)]="pageSize">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="9999999">All</option>
+            </select>
+          </div>
+
+          <div class="pagination--merged">
+            <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">&laquo;</button>
+            <span>{{ currentPage }} of {{ totalPages }}</span>
+            <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">&raquo;</button>
+          </div>
+        </div>
+
+      </div>
+      <!-- END BOTTOM ACTION BAR -->
+
+    </div>
+    <!-- END TABLE SECTION -->
+
+  </div>
+</div>

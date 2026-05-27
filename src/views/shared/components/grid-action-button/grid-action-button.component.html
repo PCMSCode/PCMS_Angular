@@ -1,0 +1,46 @@
+<div class="tbl-action-cell" *ngIf="!Type">
+
+  <!-- Edit button -->
+  <button type="button" class="btn-file-action preview"
+     (click)="edit()" title="Edit">
+    <i class="fa-solid fa-pen-to-square"></i>
+  </button>
+
+  <!-- Delete button -->
+  <button type="button" class="btn-file-action delete"
+     (click)="delete()" title="Delete">
+    <i class="fa-solid fa-trash"></i>
+  </button>
+
+</div>
+
+<!-- Permission Mapping Approve -->
+@if (Type == 'permissionMappingApprove') {
+  <div class="tbl-action-cell pm-action">
+
+    @if (showToggle) {
+      <button
+        type="button"
+        class="pm-toggle"
+        [class.is-on]="isToggleOn"
+        [disabled]="!canToggle"
+        (click)="toggleActive($event)"
+        [title]="canToggle ? (isToggleOn ? 'Active' : 'Inactive') : 'Not available'">
+        <span class="pm-toggle__thumb" aria-hidden="true"></span>
+      </button>
+    }
+
+    @if (showApproveReject) {
+      <button type="button" class="pm-menu-btn pm-menu-btn--approve"
+        (click)="$event.stopPropagation(); permissionMappingApprove()"
+        title="Approve" aria-label="Approve">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="pm-menu-btn pm-menu-btn--reject"
+        (click)="$event.stopPropagation(); permissionMappingReject()"
+        title="Reject" aria-label="Reject">
+        <i class="fa-solid fa-ban" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
+}

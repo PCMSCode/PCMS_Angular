@@ -1,0 +1,265 @@
+<div>
+
+  <div class="fu-upload-grid">
+
+    <!-- ═══════════════ Charge Sheet Thumbnail ═══════════════ -->
+    <div class="fu-upload-col">
+
+      <div class="fu-col-header">
+        <div class="fu-col-icon fu-col-icon--blue">
+          <i class="fa-solid fa-file-image"></i>
+        </div>
+        <div class="fu-col-meta">
+          <span class="fu-col-title">Charge Sheet Thumbnail</span>
+          <span class="fu-col-hint">First page image · PDF</span>
+        </div>
+        <span class="fu-required-badge">Required</span>
+      </div>
+
+      <!-- Existing saved file -->
+      <div *ngIf="existingFiles[fileType.chargeSheetDocs]" class="fu-saved-card">
+        <div class="fu-saved-card__glow fu-saved-card__glow--blue"></div>
+        <div class="fu-saved-icon fu-saved-icon--blue">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+        <div class="fu-saved-info">
+          <span class="fu-saved-name" [title]="existingFiles[fileType.chargeSheetDocs]!.fileName">
+            {{ existingFiles[fileType.chargeSheetDocs]!.fileName }}
+          </span>
+          <span class="fu-saved-meta">
+            <i class="fa-solid fa-circle-check"></i> Saved &nbsp;·&nbsp; PDF
+          </span>
+        </div>
+        <button type="button" class="fu-btn-preview" title="Preview File"
+          (click)="openExistingFile(fileType.chargeSheetDocs)">
+          <i class="fa-solid fa-eye"></i>        
+        </button>
+      </div>
+
+      <!-- New file drop zone -->
+      <div *ngIf="!existingFiles[fileType.chargeSheetDocs]" class="fu-drop-zone"
+        [class.fu-drop-zone--ready]="files[fileType.chargeSheetDocs]?.file && !files[fileType.chargeSheetDocs]?.error"
+        [class.fu-drop-zone--error]="files[fileType.chargeSheetDocs]?.error">
+
+        <ng-container *ngIf="!files[fileType.chargeSheetDocs]?.file; else chargeThumbSelected">
+          <div class="fu-drop-idle">
+            <div class="fu-drop-icon-ring">
+              <div class="fu-drop-icon-wrap fu-drop-icon-wrap--blue">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+            </div>
+            <p class="fu-drop-text">Drag &amp; drop file here</p>
+            <p class="fu-drop-hint">PDF only &nbsp;·&nbsp; max 5 MB</p>
+            <label for="chargeSheetDocs" class="fu-browse-btn fu-browse-btn--blue">
+              <i class="fa-solid fa-folder-open"></i> Browse File
+            </label>
+            <input type="file" id="chargeSheetDocs" accept="application/pdf"
+              (change)="onFileChange($event, fileType.chargeSheetDocs)" style="display:none;">
+          </div>
+        </ng-container>
+
+        <ng-template #chargeThumbSelected>
+          <div class="fu-drop-selected">
+            <div class="fu-drop-file-icon"
+              [class.fu-drop-file-icon--error]="files[fileType.chargeSheetDocs]?.error">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div class="fu-drop-file-info">
+              <span class="fu-drop-file-name">
+                {{ files[fileType.chargeSheetDocs]!.file.name }}
+              </span>
+              <span *ngIf="!files[fileType.chargeSheetDocs]?.error" class="fu-status-ok">
+                <i class="fa-solid fa-circle-check"></i> Ready to upload
+              </span>
+              <span *ngIf="files[fileType.chargeSheetDocs]?.error" class="fu-status-err">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                {{ files[fileType.chargeSheetDocs]?.error }}
+              </span>
+            </div>
+            <button *ngIf="!files[fileType.chargeSheetDocs]?.error"
+              type="button" class="fu-btn-preview fu-btn-preview--sm"
+              title="Preview" (click)="openNewFile(fileType.chargeSheetDocs)">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </ng-template>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════ Full Charge Sheet PDF ═══════════════ -->
+    <div class="fu-upload-col">
+
+      <div class="fu-col-header">
+        <div class="fu-col-icon fu-col-icon--red">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+        <div class="fu-col-meta">
+          <span class="fu-col-title">Full Charge Sheet</span>
+          <span class="fu-col-hint">Complete document · PDF</span>
+        </div>
+        <span class="fu-required-badge">Required</span>
+      </div>
+
+      <!-- Existing saved file -->
+      <div *ngIf="existingFiles[fileType.fullChargeSheetDocs]" class="fu-saved-card">
+        <div class="fu-saved-card__glow fu-saved-card__glow--red"></div>
+        <div class="fu-saved-icon fu-saved-icon--red">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+        <div class="fu-saved-info">
+          <span class="fu-saved-name" [title]="existingFiles[fileType.fullChargeSheetDocs]!.fileName">
+            {{ existingFiles[fileType.fullChargeSheetDocs]!.fileName }}
+          </span>
+          <span class="fu-saved-meta">
+            <i class="fa-solid fa-circle-check"></i> Saved &nbsp;·&nbsp; PDF
+          </span>
+        </div>
+        <button type="button" class="fu-btn-preview" title="Preview File"
+          (click)="openExistingFile(fileType.fullChargeSheetDocs)">
+          <i class="fa-solid fa-eye"></i>         
+        </button>
+      </div>
+
+      <!-- New file drop zone -->
+      <div *ngIf="!existingFiles[fileType.fullChargeSheetDocs]" class="fu-drop-zone"
+        [class.fu-drop-zone--ready]="files[fileType.fullChargeSheetDocs]?.file && !files[fileType.fullChargeSheetDocs]?.error"
+        [class.fu-drop-zone--error]="files[fileType.fullChargeSheetDocs]?.error">
+
+        <ng-container *ngIf="!files[fileType.fullChargeSheetDocs]?.file; else fullCSSelected">
+          <div class="fu-drop-idle">
+            <div class="fu-drop-icon-ring">
+              <div class="fu-drop-icon-wrap fu-drop-icon-wrap--red">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+            </div>
+            <p class="fu-drop-text">Drag &amp; drop file here</p>
+            <p class="fu-drop-hint">PDF only &nbsp;·&nbsp; max 5 MB</p>
+            <label for="fullChargeSheetDocs" class="fu-browse-btn fu-browse-btn--red">
+              <i class="fa-solid fa-folder-open"></i> Browse File
+            </label>
+            <input type="file" id="fullChargeSheetDocs" accept="application/pdf"
+              (change)="onFileChange($event, fileType.fullChargeSheetDocs)" style="display:none;">
+          </div>
+        </ng-container>
+
+        <ng-template #fullCSSelected>
+          <div class="fu-drop-selected">
+            <div class="fu-drop-file-icon"
+              [class.fu-drop-file-icon--error]="files[fileType.fullChargeSheetDocs]?.error">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div class="fu-drop-file-info">
+              <span class="fu-drop-file-name">
+                {{ files[fileType.fullChargeSheetDocs]!.file.name }}
+              </span>
+              <span *ngIf="!files[fileType.fullChargeSheetDocs]?.error" class="fu-status-ok">
+                <i class="fa-solid fa-circle-check"></i> Ready to upload
+              </span>
+              <span *ngIf="files[fileType.fullChargeSheetDocs]?.error" class="fu-status-err">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                {{ files[fileType.fullChargeSheetDocs]?.error }}
+              </span>
+            </div>
+            <button *ngIf="!files[fileType.fullChargeSheetDocs]?.error"
+              type="button" class="fu-btn-preview fu-btn-preview--sm"
+              title="Preview" (click)="openNewFile(fileType.fullChargeSheetDocs)">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </ng-template>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════ Other Documents (optional) ═══════════════ -->
+    <div class="fu-upload-col fu-upload-col--optional">
+
+      <div class="fu-col-header">
+        <div class="fu-col-icon fu-col-icon--gray">
+          <i class="fa-solid fa-paperclip"></i>
+        </div>
+        <div class="fu-col-meta">
+          <span class="fu-col-title">Other Documents</span>
+          <span class="fu-col-hint">Supporting files · PDF</span>
+        </div>
+        <span class="fu-optional-badge">Optional</span>
+      </div>
+
+      <!-- Existing saved file -->
+      <div *ngIf="existingFiles[fileType.otherDocs]" class="fu-saved-card">
+        <div class="fu-saved-card__glow fu-saved-card__glow--gray"></div>
+        <div class="fu-saved-icon fu-saved-icon--gray">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+        <div class="fu-saved-info">
+          <span class="fu-saved-name" [title]="existingFiles[fileType.otherDocs]!.fileName">
+            {{ existingFiles[fileType.otherDocs]!.fileName }}
+          </span>
+          <span class="fu-saved-meta">
+            <i class="fa-solid fa-circle-check"></i> Saved &nbsp;·&nbsp; PDF
+          </span>
+        </div>
+        <button type="button" class="fu-btn-preview" title="Preview File"
+          (click)="openExistingFile(fileType.otherDocs)">
+          <i class="fa-solid fa-eye"></i>
+          
+        </button>
+      </div>
+
+      <!-- New file drop zone -->
+      <div *ngIf="!existingFiles[fileType.otherDocs]" class="fu-drop-zone fu-drop-zone--optional"
+        [class.fu-drop-zone--ready]="files[fileType.otherDocs]?.file && !files[fileType.otherDocs]?.error"
+        [class.fu-drop-zone--error]="files[fileType.otherDocs]?.error">
+
+        <ng-container *ngIf="!files[fileType.otherDocs]?.file; else otherDocsSelected">
+          <div class="fu-drop-idle">
+            <div class="fu-drop-icon-ring fu-drop-icon-ring--gray">
+              <div class="fu-drop-icon-wrap fu-drop-icon-wrap--gray">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+            </div>
+            <p class="fu-drop-text">Drag &amp; drop file here</p>
+            <p class="fu-drop-hint">PDF only &nbsp;·&nbsp; max 5 MB</p>
+            <label for="otherDocs" class="fu-browse-btn fu-browse-btn--gray">
+              <i class="fa-solid fa-folder-open"></i> Browse File
+            </label>
+            <input type="file" id="otherDocs" accept="application/pdf"
+              (change)="onFileChange($event, fileType.otherDocs)" style="display:none;">
+          </div>
+        </ng-container>
+
+        <ng-template #otherDocsSelected>
+          <div class="fu-drop-selected">
+            <div class="fu-drop-file-icon"
+              [class.fu-drop-file-icon--error]="files[fileType.otherDocs]?.error">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div class="fu-drop-file-info">
+              <span class="fu-drop-file-name">
+                {{ files[fileType.otherDocs]!.file.name }}
+              </span>
+              <span *ngIf="!files[fileType.otherDocs]?.error" class="fu-status-ok">
+                <i class="fa-solid fa-circle-check"></i> Ready to upload
+              </span>
+              <span *ngIf="files[fileType.otherDocs]?.error" class="fu-status-err">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                {{ files[fileType.otherDocs]?.error }}
+              </span>
+            </div>
+            <button *ngIf="!files[fileType.otherDocs]?.error"
+              type="button" class="fu-btn-preview fu-btn-preview--sm"
+              title="Preview" (click)="openNewFile(fileType.otherDocs)">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </ng-template>
+
+      </div>
+    </div>
+
+  </div><!-- /fu-upload-grid -->
+
+</div>

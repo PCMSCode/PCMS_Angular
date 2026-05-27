@@ -1,0 +1,423 @@
+<div class="forms">
+  <div class="complain-form">
+
+    <!-- ===================== FILTER CARD ===================== -->
+    <div class="filter-card mb-4">
+      <div class="filter-card-header" (click)="toggleForm()">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-filter filter-header-icon"></i>
+          <span class="filter-header-title">Legacy Data</span>
+        </div>
+        <div class="witness-filter-actions">
+          <button type="button" class="filter-toggle-btn" (click)="$event.stopPropagation(); toggleForm()">
+            <i class="fa-solid" [ngClass]="isFormCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+            {{ buttonText }}
+          </button>
+        </div>
+      </div>
+
+      <div [@slideInOut]="animationState" [hidden]="isFormCollapsed">
+        <div class="filter-card-body">
+          <form [formGroup]="filterForm">
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="year">
+                  <i class="fa-solid fa-calendar filter-label-icon"></i>
+                  Year
+                </label>
+                <ng-select
+                  [items]="yearDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Year"
+                  formControlName="year"
+                  class="custom-ng-select"
+                  id="year"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="division">
+                  <i class="fa-solid fa-diagram-project filter-label-icon"></i>
+                  Division
+                </label>
+                <ng-select
+                  [items]="divisionDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Division"
+                  formControlName="division"
+                  class="custom-ng-select"
+                  id="division"
+                  (change)="onDivisionChange()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="district">
+                  <i class="fa-solid fa-map-location-dot filter-label-icon"></i>
+                  District
+                </label>
+                <ng-select
+                  [items]="districtDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select District"
+                  formControlName="district"
+                  class="custom-ng-select"
+                  id="district"
+                  (change)="onDistrictChange()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="month">
+                  <i class="fa-solid fa-calendar-days filter-label-icon"></i>
+                  Month
+                </label>
+                <ng-select
+                  [items]="monthDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Month"
+                  formControlName="month"
+                  class="custom-ng-select"
+                  id="month"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="office">
+                  <i class="fa-solid fa-building filter-label-icon"></i>
+                  Office
+                </label>
+                <ng-select
+                  [items]="officeDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Office"
+                  formControlName="office"
+                  class="custom-ng-select"
+                  id="office"
+                  (change)="onOfficeChange()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label for="court">
+                  <i class="fa-solid fa-gavel filter-label-icon"></i>
+                  Court
+                </label>
+                <ng-select
+                  [items]="courtDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Court"
+                  formControlName="court"
+                  class="custom-ng-select"
+                  id="court"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="filter-btn-group filter-btn-group--inline">
+                <button type="button" class="btn-search flex items-center gap-2" (click)="toggleForm()">
+                  <i class="fa-solid fa-check"></i>
+                  Apply
+                </button>
+                <button type="button" class="btn-clear flex items-center gap-2" (click)="resetFilters(); $event.stopPropagation()">
+                  <i class="fa-solid fa-rotate-left"></i>
+                  Reset
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== LEGACY TILES ===================== -->
+    <div class="person-card mb-4 legacy-tiles-card">
+      <div class="legacy-tiles">
+        <button type="button" class="legacy-tile legacy-tile--blue" (click)="selectTile('pr1')" [class.is-active]="selectedTile==='pr1'">
+          <div class="legacy-tile__icon"><i class="fa-solid fa-file-lines"></i></div>
+          <div class="legacy-tile__text">
+            <div class="legacy-tile__title">Prosecution Return No.1</div>
+            <div class="legacy-tile__sub">Open Form</div>
+          </div>
+        </button>
+        <button type="button" class="legacy-tile legacy-tile--amber" (click)="selectTile('prav2')" [class.is-active]="selectedTile==='prav2'">
+          <div class="legacy-tile__icon"><i class="fa-solid fa-file"></i></div>
+          <div class="legacy-tile__text">
+            <div class="legacy-tile__title">Pravivran No.-2</div>
+            <div class="legacy-tile__sub">Open Form</div>
+          </div>
+        </button>
+        <button type="button" class="legacy-tile legacy-tile--steel" (click)="selectTile('prav3')" [class.is-active]="selectedTile==='prav3'">
+          <div class="legacy-tile__icon"><i class="fa-solid fa-file"></i></div>
+          <div class="legacy-tile__text">
+            <div class="legacy-tile__title">Pravivran No.-3</div>
+            <div class="legacy-tile__sub">Open Form</div>
+          </div>
+        </button>
+        <button type="button" class="legacy-tile legacy-tile--green" (click)="selectTile('prav3k')" [class.is-active]="selectedTile==='prav3k'">
+          <div class="legacy-tile__icon"><i class="fa-solid fa-file"></i></div>
+          <div class="legacy-tile__text">
+            <div class="legacy-tile__title">Pravivran No.-3k</div>
+            <div class="legacy-tile__sub">Open Form</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== FORMS AREA ===================== -->
+    @if (selectedTile === null) {
+      <div class="person-card" style="padding:16px;">
+        <p style="margin:0;">Select any form from above boxes.</p>
+      </div>
+    }
+
+    @if (selectedTile !== null && selectedTile !== 'pr1') {
+      <div class="person-card" style="padding:16px;">
+        <h3 style="margin:0 0 8px;">{{ selectedTile === 'prav2' ? 'Pravivran No.-2' : selectedTile === 'prav3' ? 'Pravivran No.-3' : 'Pravivran No.-3k' }}</h3>
+        <p style="margin:0;">Form fields will be added later (API pending).</p>
+      </div>
+    }
+
+    @if (selectedTile === 'pr1') {
+      <div class="person-card legacy-form-card">
+        <div class="section-header section-header--highlight mb-4">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-file-lines filter-header-icon"></i>
+            <h3 class="filter-header-title">Prosecution Return No.1</h3>
+          </div>
+        </div>
+
+        <!-- Section One -->
+        <div class="form-section-card appeal-sheet-card mb-4">
+          <form [formGroup]="pr1Form">
+            <div class="form-grid form-grid--pr1">
+              <div class="form-group">
+                <label for="classification">अपराध का वर्गीकरण (Classification) <span class="required">*</span></label>
+                <ng-select
+                  [items]="classificationDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Classification"
+                  formControlName="classification"
+                  class="custom-ng-select"
+                  id="classification"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <div class="form-group">
+                <label>पिछला बकाया</label>
+                <input type="text" inputmode="numeric" formControlName="previousPending" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>नए मामले</label>
+                <input type="text" inputmode="numeric" formControlName="newCases" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>मुन्तिकल से</label>
+                <input type="text" inputmode="numeric" formControlName="transferFrom" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>निजी परिवाद</label>
+                <input type="text" inputmode="numeric" formControlName="privateComplaint" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>सरकारी परिवाद</label>
+                <input type="text" inputmode="numeric" formControlName="govtComplaint" placeholder="0" autocomplete="off">
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section Two -->
+        <div class="form-section-card appeal-sheet-card mb-4">
+          <form [formGroup]="pr1Form">
+            <div class="form-grid form-grid--pr1">
+              <div class="form-group">
+                <label>अन्तिम प्रतिवेदन दर्ज</label>
+                <input type="text" inputmode="numeric" formControlName="finalReportFiled" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>स्वीकार</label>
+                <input type="text" inputmode="numeric" formControlName="accepted" placeholder="0" autocomplete="off">
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section Three -->
+        <div class="form-section-card appeal-sheet-card mb-4">
+          <div class="person-header" style="margin-bottom:10px;">
+            <div class="flex items-center gap-2 mb-1">
+              <i class="fa-solid fa-list-check" style="color:#5a8bb8;font-size:15px;"></i>
+              <h3 class="section-title">निस्तारित मुकदमों का विवरण</h3>
+              <span class="count-badge" *ngIf="disposedRows.length">{{ disposedRows.length }}</span>
+            </div>
+          </div>
+
+          <form [formGroup]="disposedEntryForm">
+            <div class="form-grid form-grid--pr1">
+              <div class="form-group">
+                <label>Decision Type <span class="required">*</span></label>
+                <ng-select
+                  [items]="decisionTypeDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Decision Type"
+                  formControlName="decisionType"
+                  class="custom-ng-select"
+                  (change)="onDecisionTypeChange()"
+                  appendTo="body">
+                </ng-select>
+              </div>
+              <div class="form-group">
+                <label>Decision Reason <span class="required">*</span></label>
+                <ng-select
+                  [items]="decisionReasonDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="{{ disposedEntryForm.get('decisionType')?.value ? 'Select Decision Reason' : 'Select Decision Type first' }}"
+                  formControlName="decisionReason"
+                  class="custom-ng-select"
+                  appendTo="body">
+                </ng-select>
+              </div>
+              <div class="form-group">
+                <label>Mos</label>
+                <input type="text" inputmode="numeric" formControlName="mos" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>सजा</label>
+                <input type="text" inputmode="numeric" formControlName="saza" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>प्रोवेशनल</label>
+                <input type="text" inputmode="numeric" formControlName="probation" placeholder="0" autocomplete="off">
+              </div>
+              <div class="filter-btn-group filter-btn-group--inline">
+                <button type="button" class="btn-search flex items-center gap-2" (click)="addDisposedRow()">
+                  <i class="fa-solid fa-plus"></i>
+                  {{ editingIndex !== null ? 'Update' : 'Add' }}
+                </button>
+              </div>
+            </div>
+          </form>
+
+          @if (disposedRows.length) {
+            <div class="grid-table-wrapper mt-3">
+              <table>
+                <thead>
+                  <tr style="background: linear-gradient(to right, #4471a6, #5a8bb8, #6b9bc8);">
+                    <th style="color:#000000; font-weight:700;">Sr No.</th>
+                    <th style="color:#000000; font-weight:700;">Decision Type</th>
+                    <th style="color:#000000; font-weight:700;">Decision Reason</th>
+                    <th style="color:#000000; font-weight:700;">Mos</th>
+                    <th style="color:#000000; font-weight:700;">सजा</th>
+                    <th style="color:#000000; font-weight:700;">प्रोवेशनल</th>
+                    <th style="color:#000000; font-weight:700;">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (g of disposedRows.controls; track $index) {
+                    <tr [formGroup]="$any(g)">
+                      <td>{{ $index + 1 }}</td>
+                      <td style="text-align:start;">{{ $any(g.get('decisionTypeText')?.value) || '—' }}</td>
+                      <td style="text-align:start;">{{ $any(g.get('decisionReasonText')?.value) || '—' }}</td>
+                      <td>{{ $any(g.get('mos')?.value) || '—' }}</td>
+                      <td>{{ $any(g.get('saza')?.value) || '—' }}</td>
+                      <td>{{ $any(g.get('probation')?.value) || '—' }}</td>
+                      <td>
+                        <div class="tbl-action-cell">
+                          <i class="fa-solid fa-pen-to-square tbl-icon-edit" title="Edit" (click)="editDisposedRow($index)"></i>
+                          <i class="fa-solid fa-trash tbl-icon-delete" title="Delete" (click)="deleteDisposedRow($index)"></i>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+
+        <!-- Section Four -->
+        <div class="form-section-card appeal-sheet-card mb-4">
+          <form [formGroup]="pr1Form">
+            <div class="form-grid form-grid--pr1">
+              <div class="form-group">
+                <label>अन्य ढंग से</label>
+                <input type="text" inputmode="numeric" formControlName="otherMode" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>मुन्तक़िल स्थान्नतरण</label>
+                <input type="text" inputmode="numeric" formControlName="transferredOut" placeholder="0" autocomplete="off">
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section Five -->
+        <div class="form-section-card appeal-sheet-card mb-4">
+          <form [formGroup]="pr1Form">
+            <div class="form-grid form-grid--pr1">
+              <div class="form-group">
+                <label>एक वर्ष तक</label>
+                <input type="text" inputmode="numeric" formControlName="uptoOneYear" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>एक-दो वर्ष तक</label>
+                <input type="text" inputmode="numeric" formControlName="oneToTwoYear" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>2-3 वर्ष तक</label>
+                <input type="text" inputmode="numeric" formControlName="twoToThreeYear" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>3 वर्ष से अधिक</label>
+                <input type="text" inputmode="numeric" formControlName="moreThanThreeYear" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>माह तक लंबित</label>
+                <input type="text" inputmode="numeric" formControlName="pendingMonths" placeholder="0" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>सजावादी (%)</label>
+                <input type="text" inputmode="decimal" formControlName="convictionPercent" placeholder="0.00" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label>निर्णय(%)</label>
+                <input type="text" inputmode="decimal" formControlName="decisionPercent" placeholder="0.00" autocomplete="off">
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section Six -->
+        <div class="form-actions" style="justify-content:flex-end;">
+            <button type="button" class="btn-search flex items-center gap-2" (click)="submitPr1()">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Submit
+            </button>
+            <button type="button" class="btn-clear flex items-center gap-2" (click)="clearPr1()">
+              <i class="fa-solid fa-rotate-left"></i>
+              Clear / Reset
+            </button>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

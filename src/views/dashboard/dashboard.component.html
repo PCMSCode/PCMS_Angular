@@ -1,0 +1,393 @@
+<div class="bg-gray-900 opacity-50 hidden fixed inset-0 z-10"></div>
+
+<main class="dashboard-shell">
+  <div class="dashboard-wrap">
+    <section class="dashboard-hero">
+      <div class="dashboard-hero__content">
+      
+
+        <div class="dashboard-hero__heading-row">
+          <div class="dashboard-hero__heading-block">
+            <h1>{{ 'SIDEBAR.DASHBOARD' | translate }}</h1>
+            <!-- <p>Registry, updates, decisions aur workflow status ko ek clean, visual aur easy-to-scan format mein dekhiye.</p> -->
+            <div class="dashboard-hero__title-pills">
+              <span class="dashboard-pill"><i class="fa-solid fa-map"></i>{{ dashboardFilterForm.get('division')?.value ? 'Division selected' : 'All divisions' }}</span>
+              <span class="dashboard-pill"><i class="fa-solid fa-map-location-dot"></i>{{ dashboardFilterForm.get('district')?.value ? 'District selected' : 'All districts' }}</span>
+              <span class="dashboard-pill"><i class="fa-solid fa-building-columns"></i>{{ dashboardFilterForm.get('office')?.value ? 'Office selected' : 'All offices' }}</span>
+            </div>
+          </div>
+
+          <div class="dashboard-hero__actions">
+            <button type="button" (click)="toggleDashFilters()" class="dashboard-hero__btn dashboard-hero__btn--soft">
+              <i class="fa-solid" [ngClass]="showDashboardFilters ? 'fa-sliders' : 'fa-filter'"></i>
+              {{ !showDashboardFilters ? 'Show Filters' : 'Hide Filters' }}
+            </button>
+            <button type="button" (click)="toggleCharts()" class="dashboard-hero__btn dashboard-hero__btn--primary">
+              <i class="fa-solid" [ngClass]="showCharts ? 'fa-chart-simple' : 'fa-chart-pie'"></i>
+              {{ !showCharts ? 'Open Analytics' : 'Hide Analytics' }}
+            </button>
+          </div>
+        </div>
+
+        
+        <!-- <div class="dashboard-filter-pills">
+          <span class="dashboard-pill"><i class="fa-solid fa-building"></i>{{ dashboardFilterForm.get('')?.value ? 'Department selected' : ' Smart case monitoring' }}</span>
+          <span class="dashboard-pill"><i class="fa-solid fa-building"></i>{{ dashboardFilterForm.get('adminDept')?.value ? 'Department selected' : 'All departments' }}</span>
+          <span class="dashboard-pill"><i class="fa-solid fa-landmark"></i>{{ dashboardFilterForm.get('office')?.value ? 'Office selected' : 'All offices' }}</span>
+          <span class="dashboard-pill"><i class="fa-solid fa-signal"></i>{{ dashboardFilterForm.get('status')?.value === '1' ? 'Decided cases' : dashboardFilterForm.get('status')?.value === '0' ? 'Pending cases' : 'All status' }}</span>
+        </div> -->
+
+        <!-- <div class="dashboard-filter-pills">
+          <span class="dashboard-pill"><i class="fa-solid fa-building"></i>{{ dashboardFilterForm.get('adminDept')?.value ? 'Department selected' : 'All departments' }}</span>
+          <span class="dashboard-pill"><i class="fa-solid fa-landmark"></i>{{ dashboardFilterForm.get('office')?.value ? 'Office selected' : 'All offices' }}</span>
+          <span class="dashboard-pill"><i class="fa-solid fa-signal"></i>{{ dashboardFilterForm.get('status')?.value === '1' ? 'Decided cases' : dashboardFilterForm.get('status')?.value === '0' ? 'Pending cases' : 'All status' }}</span>
+        </div> -->
+
+        <!-- <div class="dashboard-highlight-grid">
+          <article class="dashboard-highlight-card dashboard-highlight-card--blue">
+            <div class="dashboard-highlight-card__icon"><i class="fa-solid fa-folder-open"></i></div>
+            <div>
+              <span>Total registered</span>
+              <strong>442,322</strong>
+              <small>Strong yearly inflow across offices</small>
+            </div>
+          </article>
+
+          <article class="dashboard-highlight-card dashboard-highlight-card--amber">
+            <div class="dashboard-highlight-card__icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div>
+              <span>Pending queue</span>
+              <strong>182,932</strong>
+              <small>Priority for backlog cleanup</small>
+            </div>
+          </article>
+
+          <article class="dashboard-highlight-card dashboard-highlight-card--teal">
+            <div class="dashboard-highlight-card__icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <span>Decided matters</span>
+              <strong>259,390</strong>
+              <small>Decision output remains healthy</small>
+            </div>
+          </article>
+        </div> -->
+      </div>
+    </section>
+
+    <form [formGroup]="dashboardFilterForm" class="dashboard-filter-form">
+      @if (showDashboardFilters) {
+        <section class="dashboard-filter-card" @onOff>
+          <div class="dashboard-block-title">
+            <div>
+              <span>Refine results</span>
+              <h2>Use filters to focus the dashboard</h2>
+            </div>
+            <div class="dashboard-block-title__badge"><i class="fa-solid fa-wand-magic-sparkles"></i>Live filters</div>
+          </div>
+
+          <div class="dashboard-filter-grid">
+            <div class="dashboard-field">
+              <label><i class="fa-solid fa-map"></i>Division</label>
+              <ng-select
+                [items]="divisionDropdown"
+                bindLabel="text"
+                bindValue="value"
+                placeholder="Select Division"
+                formControlName="division"
+                (change)="onDivisionChange()"
+                class="custom-ng-select"
+                appendTo="body">
+              </ng-select>
+            </div>
+
+            <div class="dashboard-field" *ngIf="hasDivision">
+              <label><i class="fa-solid fa-map-location-dot"></i>District</label>
+              <ng-select
+                [items]="districtDropdown"
+                bindLabel="text"
+                bindValue="value"
+                placeholder="Select District"
+                formControlName="district"
+                (change)="onDistrictChange()"
+                class="custom-ng-select"
+                appendTo="body">
+              </ng-select>
+            </div>
+
+            <div class="dashboard-field" *ngIf="hasDistrict">
+              <label><i class="fa-solid fa-building-columns"></i>Office</label>
+              <ng-select
+                [items]="officeDropdown"
+                bindLabel="text"
+                bindValue="value"
+                [virtualScroll]="true"
+                placeholder="Select Office"
+                formControlName="office"
+                (change)="onOfficeChange()"
+                class="custom-ng-select"
+                appendTo="body">
+              </ng-select>
+            </div>
+
+            <div class="dashboard-field" *ngIf="hasOffice">
+              <label><i class="fa-solid fa-gavel"></i>Court</label>
+              <ng-select
+                [items]="courtDropdown"
+                bindLabel="text"
+                bindValue="value"
+                [virtualScroll]="true"
+                placeholder="Select Court"
+                formControlName="court"
+                class="custom-ng-select"
+                appendTo="body">
+              </ng-select>
+            </div>
+
+            <div class="dashboard-field" *ngIf="hasDistrict">
+              <label><i class="fa-solid fa-building-shield"></i>Thana</label>
+              <ng-select
+                [items]="thanaDropdown"
+                bindLabel="text"
+                bindValue="value"
+                [virtualScroll]="true"
+                placeholder="Select Thana"
+                formControlName="thana"
+                class="custom-ng-select"
+                appendTo="body">
+              </ng-select>
+            </div>
+
+            <div class="dashboard-field dashboard-field--action">
+              <button type="button" (click)="searchDashBoardDetails()" class="dashboard-search-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Refresh Dashboard
+              </button>
+            </div>
+          </div>
+        </section>
+      }
+    </form>
+
+    <section class="dashboard-overview-grid">
+      <article class="metric-card metric-card--primary">
+        <div class="metric-card__top">
+          <div>
+            <p>{{ 'DASHBOARD.TOTAL_REG' | translate }}</p>
+            <h3>442,322</h3>
+          </div>
+          <span class="metric-card__icon"><i class="fa-solid fa-scale-balanced"></i></span>
+        </div>
+        <div class="metric-card__meta"><span class="metric-trend metric-trend--up">+1.4%</span><span>Since last year</span></div>
+        <div class="metric-progress"><span style="width: 82%"></span></div>
+      </article>
+
+      <article class="metric-card metric-card--amber">
+        <div class="metric-card__top">
+          <div>
+            <p>{{ 'DASHBOARD.PENDING' | translate }}</p>
+            <h3>182,932</h3>
+          </div>
+          <span class="metric-card__icon"><i class="fa-solid fa-clock"></i></span>
+        </div>
+        <div class="metric-card__meta"><span class="metric-trend metric-trend--up">+0.4%</span><span>Requires close monitoring</span></div>
+        <div class="metric-progress"><span style="width: 58%"></span></div>
+      </article>
+
+      <article class="metric-card metric-card--teal">
+        <div class="metric-card__top">
+          <div>
+            <p>{{ 'DASHBOARD.DECIDED' | translate }}</p>
+            <h3>259,390</h3>
+          </div>
+          <span class="metric-card__icon"><i class="fa-solid fa-circle-check"></i></span>
+        </div>
+        <div class="metric-card__meta"><span class="metric-trend metric-trend--up">+2.1%</span><span>Resolution pace is improving</span></div>
+        <div class="metric-progress"><span style="width: 73%"></span></div>
+      </article>
+
+      <article class="metric-card metric-card--dark">
+        <div class="metric-card__top">
+          <div>
+            <p>Important links</p>
+            <h3>Quick Reports</h3>
+          </div>
+          <span class="metric-card__icon"><i class="fa-solid fa-link"></i></span>
+        </div>
+
+        <div class="report-launcher">
+          <select id="reportSelect" [(ngModel)]="selectedReport" [ngModelOptions]="{standalone: true}" class="report-launcher__select">
+            <option selected value="">-- Select --</option>
+            <option value="1">Performance Evaluation Register of PO/APO/ADP</option>
+            <option value="2">Appeal Nigrani Register</option>
+            <option value="3">Dainik Mukadma Suchi</option>
+            <option value="4">Witness Entry Report</option>
+            <option value="5">Prosecution Register-1</option>
+          </select>
+          <button type="button" class="report-launcher__btn" (click)="openReport()">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            View
+          </button>
+        </div>
+
+        <div class="metric-card__meta"><span class="report-pill">Useful shortcuts for daily work</span></div>
+      </article>
+    </section>
+
+    <section class="dashboard-content-grid">
+      <article class="dashboard-table-card">
+        <div class="dashboard-block-title dashboard-block-title--tight">
+          <div>
+            <span>Performance matrix</span>
+            <h2>{{ 'DASHBOARD.TABLE_TITLE' | translate }}</h2>
+          </div>
+          <div class="dashboard-table-summary">
+            <span>Total workload</span>
+            <strong>442,322</strong>
+          </div>
+        </div>
+
+        <div class="dashboard-table-shell">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>{{ 'DASHBOARD.HDR_REGISTERED' | translate }}</th>
+                <th>{{ 'DASHBOARD.HDR_UPDATE' | translate }}</th>
+                <th>{{ 'DASHBOARD.HDR_DECIDED' | translate }}</th>
+                <th>{{ 'DASHBOARD.HDR_DELETED' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="period-cell">{{ 'DASHBOARD.ROW_TODAY' | translate }}</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisDay < 1}">15</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisDayUpdate < 1}">8</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisDayDecided < 1}">4</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisDayDelete < 1}">0</td>
+              </tr>
+              <tr>
+                <td class="period-cell">{{ 'DASHBOARD.ROW_WEEK' | translate }}</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisWeek < 1}">26</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisWeekUpdate < 1}">12</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisWeekDecided < 1}">7</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisWeekDelete < 1}">1</td>
+              </tr>
+              <tr>
+                <td class="period-cell">{{ 'DASHBOARD.ROW_MONTH' | translate }}</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisMonth < 1}">50</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisMonthUpdate < 1}">30</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisMonthDecided < 1}">22</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisMonthDelete < 1}">18</td>
+              </tr>
+              <tr>
+                <td class="period-cell">{{ 'DASHBOARD.ROW_YEAR' | translate }}</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisYear < 1}">98,023</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisYearUpdate < 1}">60,982</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisYearDecided < 1}">40,962</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.ThisYearDelete < 1}">10,982</td>
+              </tr>
+              <tr>
+                <td class="period-cell">{{ 'DASHBOARD.ROW_PREV_YEAR' | translate }}</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.PreYear < 1}">344,299</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.PreYearUpdate < 1}">120,762</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.PreYearDecided < 1}">218,428</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.PreYearDelete < 1}">40,985</td>
+              </tr>
+              <tr class="dashboard-table__total">
+                <td class="period-cell">{{ 'DASHBOARD.ROW_TOTAL' | translate }}</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.Total < 1}">442,322</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.TotalUpdate < 1}">120,762</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.TotalDecided < 1}">259,390</td>
+                <td [ngClass]="{'entryStopClick': dashboardDetails?.caseEntryStatusData?.TotalDelete < 1}">51,965</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        @if (showCharts) {
+          <section class="dashboard-table-charts" id="charts">
+            @if (dashboardDetails?.casePriorityWiseData) {
+              <article class="dashboard-chart-card dashboard-chart-card--embedded">
+                <div class="dashboard-block-title dashboard-block-title--tight">
+                  <div>
+                    <span>Priority analytics</span>
+                    <h2>Priority Wise</h2>
+                  </div>
+                </div>
+                <app-doughnut-chart
+                  [data]="dashboardDetails?.casePriorityWiseData"
+                  [dashboardSearched]="isDashboardSearched"
+                  [filter]="dashboardFilterForm.value"
+                  [categoryWise]="true">
+                </app-doughnut-chart>
+              </article>
+            }
+
+            @if (dashboardDetails?.caseCourtWiseData) {
+              <article class="dashboard-chart-card dashboard-chart-card--embedded">
+                <div class="dashboard-block-title dashboard-block-title--tight">
+                  <div>
+                    <span>Court analytics</span>
+                    <h2>Court Wise</h2>
+                  </div>
+                </div>
+                <app-doughnut-chart [data]="dashboardDetails?.caseCourtWiseData"></app-doughnut-chart>
+              </article>
+            }
+          </section>
+        }
+      </article>
+
+      <aside class="dashboard-side-panel">
+        <article class="dashboard-insight-card dashboard-insight-card--snapshot">
+          <div class="dashboard-block-title dashboard-block-title--tight">
+            <div>
+              <span>Quick insights</span>
+              <h2>Snapshot</h2>
+            </div>
+          </div>
+
+          <div class="insight-list">
+            <div class="insight-item">
+              <div class="insight-item__label"><i class="fa-solid fa-calendar-day"></i>Today registered</div>
+              <strong>15</strong>
+            </div>
+            <div class="insight-item">
+              <div class="insight-item__label"><i class="fa-solid fa-pen-to-square"></i>Weekly updates</div>
+              <strong>12</strong>
+            </div>
+            <div class="insight-item">
+              <div class="insight-item__label"><i class="fa-solid fa-gavel"></i>Monthly decided</div>
+              <strong>22</strong>
+            </div>
+            <div class="insight-item">
+              <div class="insight-item__label"><i class="fa-solid fa-trash-can"></i>Total deleted</div>
+              <strong>51,965</strong>
+            </div>
+          </div>
+
+          <div class="snapshot-highlight-grid">
+            <div class="snapshot-highlight">
+              <span>Pending bucket</span>
+              <strong>182,932</strong>
+              <small>Cases still need disposal follow-up</small>
+            </div>
+            <div class="snapshot-highlight snapshot-highlight--warm">
+              <span>Decision pace</span>
+              <strong>58%</strong>
+              <small>Resolved share against total registered</small>
+            </div>
+          </div>
+
+          <!-- <div class="snapshot-footer">
+            <div class="snapshot-footer__item">
+              <span>Prosecution case status</span>
+              <strong>Stable and trackable</strong>
+            </div>
+            <p class="snapshot-footer__note">Today, weekly, monthly aur yearly movement ek hi panel me visible hai so side section ab zyada balanced aur easy to scan rahega.</p>
+          </div> -->
+        </article>
+      </aside>
+    </section>
+  </div>
+</main>

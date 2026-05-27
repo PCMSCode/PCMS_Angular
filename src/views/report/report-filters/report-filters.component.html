@@ -1,0 +1,77 @@
+<div class="filter-card mb-4">
+  <div class="filter-card-header" (click)="toggleForm()">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-filter filter-header-icon"></i>
+      <span class="filter-header-title">Report Filter</span>
+    </div>
+    <div class="witness-filter-actions">
+      <button type="button" class="filter-toggle-btn" (click)="$event.stopPropagation(); toggleForm()">
+        <i class="fa-solid" [ngClass]="isFormCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+        {{ buttonText }}
+      </button>
+    </div>
+  </div>
+
+  <div class="filter-card-body" [hidden]="isFormCollapsed">
+    <form [formGroup]="filterForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Role</label>
+          <ng-select [items]="roleDropdown" bindLabel="text" bindValue="value" placeholder="Select Role"
+            formControlName="role" (change)="onRoleChange()" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>Designation</label>
+          <ng-select [items]="designationDropdown" bindLabel="text" bindValue="value" placeholder="Select Designation"
+            formControlName="designation" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>Division</label>
+          <ng-select [items]="divisionDropdown" bindLabel="text" bindValue="value" placeholder="Select Division"
+            formControlName="division" (change)="onDivisionChange()" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>District</label>
+          <ng-select [items]="districtDropdown" bindLabel="text" bindValue="value" placeholder="Select District"
+            formControlName="district" (change)="onDistrictChange()" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>Office</label>
+          <ng-select [items]="officeDropdown" bindLabel="text" bindValue="value" [virtualScroll]="true"
+            placeholder="Select Office" formControlName="office" (change)="onOfficeChange()"
+            class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>Court</label>
+          <ng-select [items]="courtDropdown" bindLabel="text" bindValue="value" [virtualScroll]="true"
+            placeholder="Select Court" formControlName="court" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="form-group">
+          <label>Thana</label>
+          <ng-select [items]="thanaDropdown" bindLabel="text" bindValue="value" [virtualScroll]="true"
+            placeholder="Select Thana" formControlName="thana" class="custom-ng-select" appendTo="body">
+          </ng-select>
+        </div>
+
+        <div class="filter-btn-group">
+          <button type="button" (click)="reset()" class="btn-clear flex items-center gap-2">
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

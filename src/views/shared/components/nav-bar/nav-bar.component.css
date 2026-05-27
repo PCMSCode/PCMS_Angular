@@ -1,0 +1,373 @@
+.switchLanguage {
+  position: relative;
+  cursor: pointer;
+}
+
+.selectLang {
+  position: absolute;
+  top: 0;
+  right: calc(100% - 5px); /* Minimal gap */
+  background: white;
+  padding: 0;
+  border-radius: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  z-index: 10000 !important;
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+}
+
+.switchLanguage:hover .selectLang,
+.selectLang:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Nav bar enhancements */
+nav {
+  background: linear-gradient(90deg, #759fce 0%, #6b9bc8 50%, #5a8bb8 100%);  
+  overflow: visible !important;
+  position: relative;
+  z-index: 50;
+}
+
+/* Search bar enhancements */
+.searchBar {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.searchBar input::placeholder {
+  color: #9ca3af;
+  transition: color 0.2s ease;
+}
+
+.searchBar:focus-within input::placeholder {
+  color: #6b7280;
+}
+
+.searchBar input:focus {
+  color: #1f2937;
+}
+
+.globalSearchDropdown {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.globalSearchItem {
+  cursor: pointer;
+}
+
+/* Toggle button enhancements */
+.toggleBtn {
+  background: transparent;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toggleBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.toggleBtn:active {
+  transform: scale(0.95);
+}
+
+/* User dropdown enhancements */
+div[id="userDetailDropdown"]:not(.useDetails) {
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 10000 !important;
+}
+
+/* Ensure dropdown container has high z-index */
+div[id="userDetailDropdown"].useDetails {
+  z-index: 99999 !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: calc(100% + 0.5rem) !important;
+  margin-top: 0.5rem;
+}
+
+.useDetails {
+  animation: slideDownFade 0.3s ease-out;
+  border-radius: 0.75rem;
+  overflow: visible ;
+  z-index: 99999 !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: calc(100% + 0.5rem) !important;
+  margin-top: 0.5rem;
+}
+
+/* Ensure nav bar and parent containers don't clip the dropdown */
+nav {
+  overflow: visible !important;
+}
+
+/* Ensure parent containers allow overflow */
+nav > div {
+  overflow: visible !important;
+}
+
+nav > div > div {
+  overflow: visible !important;
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown item hover effects */
+
+
+/* Form button hover effects */
+form:hover {
+  transform: translateX(4px);
+}
+
+form:active {
+  transform: translateX(2px);
+}
+
+/* User avatar button */
+a[id="userDetailDropdown"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+a[id="userDetailDropdown"]:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Welcome text styling */
+p {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Language selector improvements */
+
+
+/* Mobile search button */
+#toggleSidebarMobileSearch {
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+#toggleSidebarMobileSearch:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+a,
+form {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Icon animations */
+.fa-right-from-bracket {
+  transition: transform 0.2s ease;
+}
+
+form:hover .fa-right-from-bracket {
+  transform: translateX(2px);
+}
+
+/* Dropdown divider styling */
+.border-b {
+  border-color: rgba(229, 231, 235, 0.8);
+}
+
+/* Enhanced shadow for dropdown */
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .searchBar {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  nav {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Welcome text styling - darker blue container */
+.bg-blue-600 {
+  background: #2563eb;
+}
+
+/* Smooth input focus */
+input:focus {
+  outline: none;
+}
+
+/* Enhanced user dropdown header */
+.ssoid {
+  background: linear-gradient(135deg, #759fce 0%, #6b9bc8 100%);
+}
+
+/* Logout button special styling */
+form[ngNoForm]:last-child:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+/* Language selector arrow animation */
+.switchLangArrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Search icon color transition */
+.searchBar svg {
+  transition: color 0.2s ease;
+}
+
+.searchBar:focus-within svg {
+  color: #496D7E;
+}
+
+/* Smooth scale animation for buttons */
+button,
+a {
+  will-change: transform;
+}
+
+/* Prevent text selection on buttons */
+button,
+a {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nav-left {
+  gap: 10px;
+}
+
+.nav-brand-text {
+  font-weight: 900;
+  letter-spacing: 0.35px;
+  color: #ffffff;
+  font-size: 15px;
+  text-transform: uppercase;
+  padding: 0 6px;
+  user-select: none;
+}
+
+.nav-welcome {
+  flex-wrap: wrap;
+  line-height: 1.1;
+}
+
+.nav-welcome-name {
+  max-width: 260px;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.nav-user-btn {
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 10px 22px rgba(11, 28, 45, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #0b1c2d;
+}
+
+.nav-user-btn:hover {
+  background: radial-gradient(circle at 30% 20%, #ffffff, rgba(255, 255, 255, 0.82));
+  box-shadow:
+    0 14px 30px rgba(11, 28, 45, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.nav-user-btn-text {
+  letter-spacing: 0.6px;
+}
+
+.searchBar {
+  width: 18.5rem;
+}
+
+.nav-user-info-wrap {
+  padding: 12px;
+  background: linear-gradient(135deg, #f6f9fd, #ffffff);
+}
+
+.nav-user-info-card {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eaf3fb, #f8fbff);
+  border: 1px solid #d9e6f2;
+  padding: 12px;
+  box-shadow: 0 10px 22px rgba(11, 28, 45, 0.10);
+}
+
+.nav-user-info-title {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5d7897;
+  margin-bottom: 10px;
+}
+
+.nav-user-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nav-user-info-item {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(99, 147, 192, 0.22);
+  padding: 10px;
+}
+
+.nav-user-info-item--full {
+  grid-column: 1 / -1;
+}
+
+.nav-user-info-item span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: rgba(93, 120, 151, 0.92);
+}
+
+.nav-user-info-item strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.25;
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
+}

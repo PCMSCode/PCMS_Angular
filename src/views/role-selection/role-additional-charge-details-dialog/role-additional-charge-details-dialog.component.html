@@ -1,0 +1,20 @@
+<div class="ac-dialog">
+  <div class="ac-dialog__header">
+    <div class="ac-dialog__header-left">
+      <h3 class="ac-dialog__title">Additional Charge Details</h3>
+    </div>
+
+    <div class="ac-dialog__header-actions">
+      <button type="button" class="ac-dialog__close" (click)="close()" title="Close" aria-label="Close">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="ac-dialog__body">
+    <div class="ac-row" *ngFor="let item of detailsList">
+      <span class="ac-key">{{ item.label }}:</span>
+      <span class="ac-val">{{ item.value }}</span>
+    </div>
+  </div>
+</div>

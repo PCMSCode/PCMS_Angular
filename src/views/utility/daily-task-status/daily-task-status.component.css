@@ -1,0 +1,37 @@
+:host .filter-card-header {
+  background: linear-gradient(to right, #5a8bb8, #6b9bc8, #759fce);
+}
+
+:host .filter-header-title,
+:host .filter-header-icon {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+:host .form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+}
+
+:host .filter-btn-group--inline {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+
+:host .filter-btn-group--inline .btn-search,
+:host .filter-btn-group--inline .btn-clear {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 12px;
+  min-width: 110px;
+}
+
+@media (max-width: 992px) {
+  :host .form-grid { grid-template-columns: 1fr; }
+  :host .filter-btn-group--inline { width: 100%; }
+  :host .filter-btn-group--inline .btn-search,
+  :host .filter-btn-group--inline .btn-clear { width: 100%; min-width: 0; }
+}

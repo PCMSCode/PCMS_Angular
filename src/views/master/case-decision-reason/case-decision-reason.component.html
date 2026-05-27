@@ -1,0 +1,135 @@
+<div class="forms">
+  <div class="complain-form">
+
+    <!-- ===================== FILTER SECTION ===================== -->
+    <div class="filter-card mb-5">
+
+      <!-- Filter Header -->
+      <div class="filter-card-header" (click)="toggleForm()">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-filter filter-header-icon"></i>
+          <h3 class="filter-header-title">Case Decision Reason Filter</h3>
+        </div>
+        <div class="witness-filter-actions">
+          <button type="button" class="filter-toggle-btn" (click)="$event.stopPropagation(); addcasereason()">
+            <i class="fa-solid fa-plus"></i>
+            Add Decision Reason
+          </button>
+          <button type="button" class="filter-toggle-btn" (click)="$event.stopPropagation(); toggleForm()">
+            <i class="fa-solid" [ngClass]="isFormCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+            {{ buttonText }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Form -->
+      <div [@slideInOut]="animationState" [hidden]="isFormCollapsed">
+        <div class="filter-card-body">
+          <form [formGroup]="decisionReasonFilterForm">
+            <div class="form-grid">
+
+              <!-- ✅ FIX 3: only Case Decision Type filter — Status removed -->
+              <div class="form-group">
+                <label for="decisionType">
+                  <i class="fa-solid fa-scale-balanced filter-label-icon"></i>
+                  Case Decision Type
+                </label>
+                <ng-select
+                  [items]="decisionTypeDropdown"
+                  bindLabel="text"
+                  bindValue="value"
+                  placeholder="Select Case Decision Type"
+                  formControlName="decisionType"
+                  class="custom-ng-select"
+                  id="decisionType"
+                  appendTo="body">
+                </ng-select>
+              </div>
+
+              <!-- Search / Reset Buttons -->
+              <div class="filter-btn-group">
+                <button type="button" (click)="onSearch()" class="btn-search">
+                  <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+                <button type="button" (click)="resetFilter()" class="btn-clear">
+                  <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== TABLE SECTION ===================== -->
+    <div class="person-card">
+
+      <!-- Table Header Row -->
+      <div class="section-header section-header--highlight mb-4">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i class="fa-solid fa-table-list filter-header-icon"></i>
+          <h3 class="filter-header-title">Case Decision Reason List</h3>
+        </div>
+        <div class="action-bar-actions">
+          <button
+            type="button"
+            class="action-icon-btn action-icon-btn--excel"
+            (click)="exportExcel()"
+            title="Export To Excel"
+            aria-label="Export To Excel">
+            <img src="assets/excel-file.png" alt="excel">
+          </button>          <button
+            type="button"
+            class="action-icon-btn action-icon-btn--pdf"
+            (click)="exportPDF()"
+            title="Export To PDF"
+            aria-label="Export To PDF">
+            <img src="assets/pdf.png" alt="pdf">
+          </button>
+        </div>
+      </div>
+
+      <!-- AG Grid -->
+      <div class="grid-table-wrapper mb-4">
+        <ag-grid-angular
+          class="ag-theme-quartz"
+          style="height: 500px; width: 100%;"
+          [rowData]="caseReasonList"
+          [columnDefs]="colDef"
+          (columnHeaderClicked)="onColumnHeaderClicked($event)"
+          [pagination]="false">
+        </ag-grid-angular>
+      </div>
+
+      <!-- ===================== BOTTOM ACTION BAR ===================== -->
+      <div class="action-bar action-bar--highlight action-bar--single-column">
+
+        <div class="pagination-section pagination-section--right">
+          <div class="total-record">
+            Total Records: <strong>{{ totalRecords }}</strong>
+          </div>
+          <div class="page-size">
+            Show:
+            <select id="pageSize" (change)="onPageSizeChanged($event)" [(ngModel)]="pageSize">
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="50">50</option>
+              <option value="9999999">All</option>
+            </select>
+          </div>
+
+          <div class="pagination--merged">
+            <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">&laquo;</button>
+            <span>{{ currentPage }} of {{ totalPages }}</span>
+            <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">&raquo;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

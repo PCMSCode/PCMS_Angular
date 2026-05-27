@@ -1,0 +1,38 @@
+<div class="forms">
+  <div class="complain-form">
+    <div class="filter-card mb-4">
+      <div class="filter-card-header">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass filter-header-icon"></i>
+          <span class="filter-header-title">Search CNR Case (e-Court)</span>
+        </div>
+      </div>
+
+      <div class="filter-card-body">
+        <form [formGroup]="form">
+          <div class="form-grid">
+            <div class="form-group form-group--cnr">
+              <label for="cnr">
+                <i class="fa-solid fa-hashtag filter-label-icon"></i>
+                CIS / CNR No. <span class="required">*</span>
+              </label>
+              <input
+                type="text"
+                id="cnr"
+                formControlName="cnr"
+                placeholder="Enter CIS or CNR No."
+                autocomplete="off">
+            </div>
+
+            <div class="filter-btn-group filter-btn-group--inline">
+              <button type="button" (click)="search()" class="btn-search flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
